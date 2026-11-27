@@ -4,6 +4,8 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>NOMA'S Kitchen Express - POS</title>
+<link rel="manifest" href='data:application/manifest+json,{"name":"NOMA POS","short_name":"NOMA POS","display":"standalone","background_color":"#0f0f0f","theme_color":"#ff7a00","start_url":".","icons":[{"src":"logo.png","sizes":"512x512","type":"image/png"}]}'>
+<meta name="theme-color" content="#ff7a00">
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
 body{background:#0f0f0f;color:#fff}
@@ -20,8 +22,7 @@ button{cursor:pointer;border:none;border-radius:12px;padding:10px 14px;font-weig
 .cat-card{background:#1a1a1a;border:2px solid #2a2a2a;border-radius:16px;overflow:hidden;cursor:pointer}
 .cat-card.active{border-color:#ff7a00}
 .cat-card img{width:100%;height:110px;object-fit:cover;background:#333;display:block}
-.cat-card .label{padding:10px;text-align:center;font-weight:900}
-.cat-card .upload{font-size:11px;color:#ff9d4d;text-align:center;padding:0 0 8px;cursor:pointer;text-decoration:underline}
+.cat-card .label{padding:12px;text-align:center;font-weight:900}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:12px}
 .card h3{font-size:14px;min-height:38px} .card small{color:#aaa;font-size:11px;display:block;margin:4px 0 8px}
@@ -49,7 +50,8 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 .login-box p{color:#aaa;font-size:13px;margin-bottom:14px}
 .login-box input{background:#fff}
 #loginError{color:#ff6b6b;font-size:13px;min-height:18px;margin:4px 0}
-@media(max-width:900px){.main{flex-direction:column}.right{width:100%;position:static}}
+.footer-bar{position:fixed;bottom:0;left:0;right:0;background:#000;border-top:2px solid #ff7a00;padding:10px;display:flex;justify-content:center;gap:10px;z-index:50}
+@media(max-width:900px){.main{flex-direction:column;padding-bottom:70px}.right{width:100%;position:static}}
 </style>
 </head>
 <body>
@@ -59,13 +61,10 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 <img src="logo.png" alt="NOMA'S">
 <h1>NOMA'S <span>Kitchen Express</span></h1>
 <p>Staff Login • MUSINA POS</p>
-<input id="cashierName" placeholder="Cashier Name e.g. Admin" value="Admin">
-<input id="cashierPin" type="password" placeholder="PIN e.g. 1234" inputmode="numeric" value="1234">
+<input id="cashierName" placeholder="Cashier Name" autocomplete="off">
+<input id="cashierPin" type="password" placeholder="PIN" inputmode="numeric" autocomplete="off">
 <p id="loginError"></p>
 <button class="btn-orange" style="width:100%;padding:14px;font-size:16px" onclick="doLogin()">🔓 Log In</button>
-<button onclick="quickLogin()" style="width:100%;margin-top:8px;background:#222;color:#fff;padding:12px">Continue as Admin (No PIN)</button>
-<button onclick="resetLogin()" style="width:100%;margin-top:8px;background:transparent;color:#ff9d4d;padding:8px;font-size:12px;text-decoration:underline">Reset Login to Admin / 1234</button>
-<p style="margin-top:10px;font-size:11px">Default: Name: Admin PIN: 1234</p>
 </div>
 </div>
 
@@ -105,10 +104,19 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 </div>
 </div>
 
+<div class="footer-bar">
+<button class="btn-orange" id="installBtn" onclick="installApp()" style="display:none">📲 Install App</button>
+<button class="btn-dark" onclick="installHelp()">📲 How to Install on Phone / Laptop</button>
+</div>
+
 <div class="modal" id="manageModal"><div class="modal-box">
 <h2>Management - Stock, Items & PINs</h2>
-<h3 style="margin-top:14px">👩‍🍳 Staff PINs</h3>
-<div style="display:flex;gap:8px"><input id="pinName" placeholder="Cashier Name"><input id="pinCode" placeholder="PIN" style="width:120px"><button class="btn-orange" onclick="addPin()">+ Add PIN</button></div>
+<p style="font-size:13px;color:#555">Only Manager PIN can open this screen.</p>
+<h3 style="margin-top:14px">👑 Manager PIN</h3>
+<div style="display:flex;gap:8px"><input id="managerName" placeholder="Manager Name"><input id="managerPin" placeholder="Manager PIN" style="width:130px"><button class="btn-orange" onclick="saveManager()">Save Manager</button></div>
+<div id="managerList" style="margin:10px 0"></div>
+<h3>👩‍🍳 Cashier PINs</h3>
+<div style="display:flex;gap:8px"><input id="pinName" placeholder="Cashier Name"><input id="pinCode" placeholder="Cashier PIN" style="width:130px"><button class="btn-orange" onclick="addPin()">+ Add Cashier</button></div>
 <div id="pinList" style="margin:10px 0"></div>
 <h3>📦 Stock & Items</h3>
 <table><thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead><tbody id="manageBody"></tbody></table>
@@ -125,8 +133,6 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 <button class="btn-red" onclick="clearSales()">Clear All Sales</button>
 <button class="btn-dark" onclick="closeModal('reportModal')" style="float:right">Close</button>
 </div></div>
-
-<input type="file" id="catFile" accept="image/*" style="display:none">
 
 <script>
 let PRODUCTS=[
@@ -163,31 +169,28 @@ let PRODUCTS=[
  {id:31,cat:"Wings & Ribs",name:"6x Ribs",desc:"6x Ribs",price:85,stock:40},
 ];
 let CATS=["All","Kota's","Pap & Meals","Wraps","Chips & Extras","Wings & Ribs"];
-let activeCat="All"; let cart={}; let currentCashier="Admin";
+let CAT_IMAGES={"All":"logo.png","Kota's":"kotas.jpg","Pap & Meals":"pap.jpg","Wraps":"wraps.jpg","Chips & Extras":"chips.jpg","Wings & Ribs":"wings.jpg"};
+let activeCat="All"; let cart={}; let currentCashier=""; let currentRole="";
 let saved=JSON.parse(localStorage.getItem("nomas_products")||"null"); if(saved) PRODUCTS=saved;
 let sales=JSON.parse(localStorage.getItem("nomas_sales")||"[]");
-let pins=JSON.parse(localStorage.getItem("nomas_pins")||'[{"name":"Admin","pin":"1234"}]');
-if(!Array.isArray(pins)||pins.length===0){pins=[{name:"Admin",pin:"1234"}]; localStorage.setItem("nomas_pins",JSON.stringify(pins));}
-let catImages=JSON.parse(localStorage.getItem("nomas_cat_images")||"{}");
-let uploadCat="";
+let manager=JSON.parse(localStorage.getItem("nomas_manager")||'{"name":"Noma","pin":"9999"}');
+let pins=JSON.parse(localStorage.getItem("nomas_pins")||'[{"name":"Cashier1","pin":"1111"},{"name":"Cashier2","pin":"2222"}]');
 function saveProducts(){localStorage.setItem("nomas_products",JSON.stringify(PRODUCTS))}
-function enterPOS(name){currentCashier=name; document.getElementById("who").innerText="Cashier: "+currentCashier+" • Logged In"; document.getElementById("receiptCashier").innerText="Cashier: "+currentCashier; document.getElementById("login").style.display="none"; document.getElementById("loginError").innerText="";}
-function doLogin(){let n=(document.getElementById("cashierName").value||"").trim(); let p=(document.getElementById("cashierPin").value||"").trim(); if(!n||!p){document.getElementById("loginError").innerText="Enter Name and PIN"; return;} let found=pins.find(x=>String(x.name).toLowerCase()===n.toLowerCase() && String(x.pin).trim()===p); if(!found){document.getElementById("loginError").innerText="Wrong Name or PIN. Try Admin / 1234 or tap Continue as Admin"; return;} enterPOS(found.name);}
-function quickLogin(){enterPOS("Admin");}
-function resetLogin(){pins=[{name:"Admin",pin:"1234"}]; localStorage.setItem("nomas_pins",JSON.stringify(pins)); document.getElementById("cashierName").value="Admin"; document.getElementById("cashierPin").value="1234"; document.getElementById("loginError").innerText="Reset done. Now tap Log In.";}
-function logout(){document.getElementById("login").style.display="flex"; document.getElementById("cashierName").value="Admin"; document.getElementById("cashierPin").value="1234";}
+function enterPOS(name,role){currentCashier=name; currentRole=role; document.getElementById("who").innerText="Cashier: "+currentCashier+" • "+role+" • Logged In"; document.getElementById("receiptCashier").innerText="Cashier: "+currentCashier; document.getElementById("login").style.display="none"; document.getElementById("loginError").innerText="";}
+function doLogin(){let n=(document.getElementById("cashierName").value||"").trim(); let p=(document.getElementById("cashierPin").value||"").trim(); if(!n||!p){document.getElementById("loginError").innerText="Enter Name and PIN"; return;} if(String(manager.name).toLowerCase()===n.toLowerCase() && String(manager.pin).trim()===p){enterPOS(manager.name,"Manager"); return;} let found=pins.find(x=>String(x.name).toLowerCase()===n.toLowerCase() && String(x.pin).trim()===p); if(!found){document.getElementById("loginError").innerText="Wrong Name or PIN. Ask Manager."; return;} enterPOS(found.name,"Cashier");}
+function logout(){document.getElementById("login").style.display="flex"; document.getElementById("cashierName").value=""; document.getElementById("cashierPin").value=""; currentCashier=""; currentRole="";}
 document.getElementById("cashierPin").addEventListener("keydown",function(e){if(e.key==="Enter") doLogin();});
-function addPin(){let n=document.getElementById("pinName").value.trim(); let p=document.getElementById("pinCode").value.trim(); if(!n||!p) return alert("Enter name and PIN"); pins.push({name:n,pin:p}); localStorage.setItem("nomas_pins",JSON.stringify(pins)); renderPins(); alert("PIN added for "+n)}
-function renderPins(){document.getElementById("pinList").innerHTML=pins.map((x,i)=>`<div style="display:flex;justify-content:space-between;background:#f5f5f5;padding:8px;border-radius:8px;margin:4px 0"><span><b>${x.name}</b> • PIN: ${x.pin}</span><button class="btn-red" onclick="delPin(${i})">Delete</button></div>`).join('')}
+function saveManager(){let n=document.getElementById("managerName").value.trim(); let p=document.getElementById("managerPin").value.trim(); if(!n||!p) return alert("Enter Manager Name and PIN"); manager={name:n,pin:p}; localStorage.setItem("nomas_manager",JSON.stringify(manager)); renderManager(); alert("Manager saved: "+n)}
+function renderManager(){document.getElementById("managerList").innerHTML=`<div style="display:flex;justify-content:space-between;background:#fff3e0;padding:8px;border-radius:8px"><span><b>${manager.name}</b> • PIN: ${manager.pin} • Manager</span></div>`; document.getElementById("managerName").value=manager.name; document.getElementById("managerPin").value=manager.pin;}
+function addPin(){let n=document.getElementById("pinName").value.trim(); let p=document.getElementById("pinCode").value.trim(); if(!n||!p) return alert("Enter Cashier Name and PIN"); pins.push({name:n,pin:p}); localStorage.setItem("nomas_pins",JSON.stringify(pins)); renderPins(); document.getElementById("pinName").value=""; document.getElementById("pinCode").value=""; alert("Cashier PIN added for "+n)}
+function renderPins(){document.getElementById("pinList").innerHTML=pins.map((x,i)=>`<div style="display:flex;justify-content:space-between;background:#f5f5f5;padding:8px;border-radius:8px;margin:4px 0"><span><b>${x.name}</b> • PIN: ${x.pin} • Cashier</span><button class="btn-red" onclick="delPin(${i})">Delete</button></div>`).join('')||"No cashiers yet"}
 function delPin(i){pins.splice(i,1); localStorage.setItem("nomas_pins",JSON.stringify(pins)); renderPins()}
 function renderCatCards(){
  document.getElementById("catCards").innerHTML=CATS.map(c=>{
-  let img=catImages[c]||"https://via.placeholder.com/300x180/ff7a00/ffffff?text="+encodeURIComponent(c);
-  return `<div class="cat-card ${c===activeCat?'active':''}"><img src="${img}" onclick="setCat('${c}')"><div class="label" onclick="setCat('${c}')">${c}</div>${c!=='All'?`<div class="upload" onclick="pickImage('${c}')">📷 Upload Picture</div>`:''}</div>`
+  let img=CAT_IMAGES[c]||"logo.png";
+  return `<div class="cat-card ${c===activeCat?'active':''}" onclick="setCat('${c}')"><img src="${img}" onerror="this.src='logo.png'"><div class="label">${c}</div></div>`
  }).join('');
 }
-function pickImage(cat){uploadCat=cat; document.getElementById("catFile").click();}
-document.getElementById("catFile").addEventListener("change",function(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){catImages[uploadCat]=r.result; localStorage.setItem("nomas_cat_images",JSON.stringify(catImages)); renderCatCards();}; r.readAsDataURL(f);});
 function setCat(c){activeCat=c; renderCatCards(); renderGrid();}
 function renderGrid(){let list=PRODUCTS.filter(p=>activeCat==="All"||p.cat===activeCat); document.getElementById("grid").innerHTML=list.map(p=>`<div class="card"><h3>${p.name}</h3><small>${p.desc}</small><div class="row"><span class="price">R${p.price}</span><span style="font-size:11px;color:#7CFC00">Stock: ${p.stock}</span></div><button class="btn-orange" style="width:100%;margin-top:8px" onclick="addToCart(${p.id})">+ Add to Receipt</button></div>`).join('')}
 function addToCart(id){let p=PRODUCTS.find(x=>x.id===id); if(p.stock<=0) return alert("Out of stock!"); cart[id]=(cart[id]||0)+1; renderCart()}
@@ -207,7 +210,7 @@ function checkout(){
  let w=window.open('','_blank'); w.document.write(receipt); w.print();
  clearCart(); renderGrid();
 }
-function openManage(){renderManage(); renderPins(); document.getElementById("manageModal").classList.add("open")}
+function openManage(){if(currentRole!=="Manager"){return alert("Only Manager can open Management. Log in as Manager.");} renderManage(); renderManager(); renderPins(); document.getElementById("manageModal").classList.add("open")}
 function renderManage(){document.getElementById("manageBody").innerHTML=PRODUCTS.map(p=>`<tr><td>${p.name}</td><td>R${p.price}</td><td><input type="number" value="${p.stock}" onchange="updateStock(${p.id},this.value)" style="width:70px"></td><td><button class="btn-red" onclick="deleteItem(${p.id})">Delete</button></td></tr>`).join('')}
 function updateStock(id,v){let p=PRODUCTS.find(x=>x.id===id); p.stock=parseInt(v); saveProducts(); renderGrid()}
 function deleteItem(id){PRODUCTS=PRODUCTS.filter(x=>x.id!==id); saveProducts(); renderManage(); renderGrid()}
@@ -215,6 +218,11 @@ function addItem(){let n=document.getElementById("newName").value; let pr=parseF
 function openReports(){let total=sales.reduce((a,s)=>a+s.total,0); let cashT=sales.filter(s=>s.pay==="Cash").reduce((a,s)=>a+s.total,0); let cardT=sales.filter(s=>s.pay==="Card").reduce((a,s)=>a+s.total,0); document.getElementById("reportSummary").innerText=`Total Sales: ${sales.length} orders • Revenue: R${total} • Cash: R${cashT} • Card: R${cardT}`; document.getElementById("salesBody").innerHTML=sales.map(s=>`<tr><td>${s.date}<br><small>${s.cashier||''}</small></td><td><pre style="white-space:pre-wrap;font-size:11px">${s.items}</pre></td><td><b>R${s.total}</b></td><td>${s.pay||'Cash'}</td></tr>`).join('')||"<tr><td colspan=4>No sales yet</td></tr>"; document.getElementById("reportModal").classList.add("open")}
 function clearSales(){if(confirm("Clear all sales?")){sales=[]; localStorage.setItem("nomas_sales","[]"); openReports()}}
 function closeModal(id){document.getElementById(id).classList.remove("open")}
+let deferredPrompt=null;
+window.addEventListener("beforeinstallprompt",function(e){e.preventDefault(); deferredPrompt=e; document.getElementById("installBtn").style.display="inline-block";});
+function installApp(){if(deferredPrompt){deferredPrompt.prompt();} else {installHelp();}}
+function installHelp(){alert("TO INSTALL:\n\nPHONE (Android): Open in Chrome > Tap 3 dots top right > Add to Home screen / Install app\n\nPHONE (iPhone): Open in Safari > Share button > Add to Home Screen\n\nLAPTOP (Chrome/Edge): Top right of address bar > Install icon / 3 dots > Install");}
+if("serviceWorker" in navigator){let swCode="self.addEventListener('fetch',function(e){})"; let blob=new Blob([swCode],{type:"text/javascript"}); let url=URL.createObjectURL(blob); navigator.serviceWorker.register(url).catch(()=>{});}
 renderCatCards(); renderGrid(); renderCart();
 </script>
 </body>
