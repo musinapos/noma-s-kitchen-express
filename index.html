@@ -48,6 +48,7 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 .login-box h1{margin:12px 0 4px} .login-box h1 span{color:#ff7a00}
 .login-box p{color:#aaa;font-size:13px;margin-bottom:14px}
 .login-box input{background:#fff}
+#loginError{color:#ff6b6b;font-size:13px;min-height:18px;margin:4px 0}
 @media(max-width:900px){.main{flex-direction:column}.right{width:100%;position:static}}
 </style>
 </head>
@@ -58,10 +59,13 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 <img src="logo.png" alt="NOMA'S">
 <h1>NOMA'S <span>Kitchen Express</span></h1>
 <p>Staff Login • MUSINA POS</p>
-<input id="cashierName" placeholder="Cashier Name e.g. Noma">
-<input id="cashierPin" type="password" placeholder="PIN e.g. 1234" inputmode="numeric">
+<input id="cashierName" placeholder="Cashier Name e.g. Admin" value="Admin">
+<input id="cashierPin" type="password" placeholder="PIN e.g. 1234" inputmode="numeric" value="1234">
+<p id="loginError"></p>
 <button class="btn-orange" style="width:100%;padding:14px;font-size:16px" onclick="doLogin()">🔓 Log In</button>
-<p style="margin-top:12px;font-size:11px">Default PIN for testing: Name: Admin PIN: 1234<br>Change PINs in Management after login</p>
+<button onclick="quickLogin()" style="width:100%;margin-top:8px;background:#222;color:#fff;padding:12px">Continue as Admin (No PIN)</button>
+<button onclick="resetLogin()" style="width:100%;margin-top:8px;background:transparent;color:#ff9d4d;padding:8px;font-size:12px;text-decoration:underline">Reset Login to Admin / 1234</button>
+<p style="margin-top:10px;font-size:11px">Default: Name: Admin PIN: 1234</p>
 </div>
 </div>
 
@@ -76,7 +80,6 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 <div class="cat-cards" id="catCards"></div>
 <div class="grid" id="grid"></div>
 </div>
-
 <div class="right">
 <div class="right-top">
 <img src="logo.png" alt="NOMA'S">
@@ -134,4 +137,54 @@ let PRODUCTS=[
  {id:5,cat:"Kota's",name:"Kota 5 - Chips, Achar, Polony, Egg, Full Russian, Lettuce, Cheese",desc:"Chips, Achar, Polony, Egg, Full Russian, Lettuce, Cheese",price:35,stock:50},
  {id:6,cat:"Kota's",name:"Kota 6 - Chips, Achar, Polony, Egg, Half Vienna, Half Russian, Lettuce",desc:"Chips, Achar, Polony, Egg, Half Vienna, Half Russian, Lettuce",price:40,stock:50},
  {id:7,cat:"Kota's",name:"Kota 7 - Chips, Achar, Polony, Egg, Full Vienna, Half Russian, Burger Patty, Lettuce",desc:"Chips, Achar, Polony, Egg, Full Vienna, Half Russian, Burger Patty, Lettuce",price:45,stock:50},
- {id:8,cat:"Kota's",
+ {id:8,cat:"Kota's",name:"Kota 8 - Chips, Achar, Polony, Egg, Half Vienna, Full Russian, Lettuce, Burger Patty, Nugget",desc:"Chips, Achar, Polony, Egg, Half Vienna, Full Russian, Lettuce, Burger Patty, Nugget",price:50,stock:50},
+ {id:9,cat:"Kota's",name:"Kota 9 - Chips, Wors, Lettuce, Cheese, Full Vienna, Full Russian, Burger Patty, Egg, Cucumber",desc:"Chips, Wors, Lettuce, Cheese, Full Vienna, Full Russian, Burger Patty, Egg, Cucumber",price:80,stock:30},
+ {id:10,cat:"Kota's",name:"Kota 10 - Chips, Egg, Lettuce, Cheese, Full Vienna, Full Russian, Wors, Nugget, Burger Patty, Cucumber",desc:"Chips, Egg, Lettuce, Cheese, Full Vienna, Full Russian, Wors, Nugget, Burger Patty, Egg, Cucumber",price:95,stock:30},
+ {id:11,cat:"Pap & Meals",name:"Pap & Grilled Chicken - Half",desc:"Pap & Grilled Chicken",price:55,stock:30},
+ {id:12,cat:"Pap & Meals",name:"Pap & Grilled Chicken - Full",desc:"Pap & Grilled Chicken",price:75,stock:30},
+ {id:13,cat:"Pap & Meals",name:"Pap & Steak - Half",desc:"Pap & Steak",price:75,stock:20},
+ {id:14,cat:"Pap & Meals",name:"Pap & Steak - Full",desc:"Pap & Steak",price:140,stock:20},
+ {id:15,cat:"Pap & Meals",name:"Pap & Gango - Half",desc:"Pap & Gango",price:55,stock:30},
+ {id:16,cat:"Pap & Meals",name:"Pap & Gango - Full",desc:"Pap & Gango",price:95,stock:30},
+ {id:17,cat:"Pap & Meals",name:"Pap & Mix Chicken Feet - Small",desc:"Pap & Mix Chicken Feet",price:30,stock:30},
+ {id:18,cat:"Pap & Meals",name:"Pap & Mix Chicken Feet - Large",desc:"Pap & Mix Chicken Feet",price:60,stock:30},
+ {id:19,cat:"Wraps",name:"Wrap",desc:"Wrap",price:60,stock:30},
+ {id:20,cat:"Wraps",name:"Chicken & Mayo Wrap",desc:"Chicken & Mayo Wrap",price:65,stock:30},
+ {id:21,cat:"Chips & Extras",name:"Medium Chips",desc:"Medium Chips",price:25,stock:50},
+ {id:22,cat:"Chips & Extras",name:"Large Chips",desc:"Large Chips",price:30,stock:50},
+ {id:23,cat:"Chips & Extras",name:"Vienna",desc:"Extra Vienna",price:7,stock:100},
+ {id:24,cat:"Chips & Extras",name:"Russian",desc:"Extra Russian",price:12,stock:100},
+ {id:25,cat:"Chips & Extras",name:"Achar",desc:"Extra Achar",price:6,stock:100},
+ {id:26,cat:"Wings & Ribs",name:"2x Wings",desc:"2x Wings",price:25,stock:50},
+ {id:27,cat:"Wings & Ribs",name:"4x Wings",desc:"4x Wings",price:45,stock:50},
+ {id:28,cat:"Wings & Ribs",name:"6x Wings",desc:"6x Wings",price:70,stock:50},
+ {id:29,cat:"Wings & Ribs",name:"2x Ribs",desc:"2x Ribs",price:35,stock:40},
+ {id:30,cat:"Wings & Ribs",name:"4x Ribs",desc:"4x Ribs",price:65,stock:40},
+ {id:31,cat:"Wings & Ribs",name:"6x Ribs",desc:"6x Ribs",price:85,stock:40},
+];
+let CATS=["All","Kota's","Pap & Meals","Wraps","Chips & Extras","Wings & Ribs"];
+let activeCat="All"; let cart={}; let currentCashier="Admin";
+let saved=JSON.parse(localStorage.getItem("nomas_products")||"null"); if(saved) PRODUCTS=saved;
+let sales=JSON.parse(localStorage.getItem("nomas_sales")||"[]");
+let pins=JSON.parse(localStorage.getItem("nomas_pins")||'[{"name":"Admin","pin":"1234"}]');
+if(!Array.isArray(pins)||pins.length===0){pins=[{name:"Admin",pin:"1234"}]; localStorage.setItem("nomas_pins",JSON.stringify(pins));}
+let catImages=JSON.parse(localStorage.getItem("nomas_cat_images")||"{}");
+let uploadCat="";
+function saveProducts(){localStorage.setItem("nomas_products",JSON.stringify(PRODUCTS))}
+function enterPOS(name){currentCashier=name; document.getElementById("who").innerText="Cashier: "+currentCashier+" • Logged In"; document.getElementById("receiptCashier").innerText="Cashier: "+currentCashier; document.getElementById("login").style.display="none"; document.getElementById("loginError").innerText="";}
+function doLogin(){let n=(document.getElementById("cashierName").value||"").trim(); let p=(document.getElementById("cashierPin").value||"").trim(); if(!n||!p){document.getElementById("loginError").innerText="Enter Name and PIN"; return;} let found=pins.find(x=>String(x.name).toLowerCase()===n.toLowerCase() && String(x.pin).trim()===p); if(!found){document.getElementById("loginError").innerText="Wrong Name or PIN. Try Admin / 1234 or tap Continue as Admin"; return;} enterPOS(found.name);}
+function quickLogin(){enterPOS("Admin");}
+function resetLogin(){pins=[{name:"Admin",pin:"1234"}]; localStorage.setItem("nomas_pins",JSON.stringify(pins)); document.getElementById("cashierName").value="Admin"; document.getElementById("cashierPin").value="1234"; document.getElementById("loginError").innerText="Reset done. Now tap Log In.";}
+function logout(){document.getElementById("login").style.display="flex"; document.getElementById("cashierName").value="Admin"; document.getElementById("cashierPin").value="1234";}
+document.getElementById("cashierPin").addEventListener("keydown",function(e){if(e.key==="Enter") doLogin();});
+function addPin(){let n=document.getElementById("pinName").value.trim(); let p=document.getElementById("pinCode").value.trim(); if(!n||!p) return alert("Enter name and PIN"); pins.push({name:n,pin:p}); localStorage.setItem("nomas_pins",JSON.stringify(pins)); renderPins(); alert("PIN added for "+n)}
+function renderPins(){document.getElementById("pinList").innerHTML=pins.map((x,i)=>`<div style="display:flex;justify-content:space-between;background:#f5f5f5;padding:8px;border-radius:8px;margin:4px 0"><span><b>${x.name}</b> • PIN: ${x.pin}</span><button class="btn-red" onclick="delPin(${i})">Delete</button></div>`).join('')}
+function delPin(i){pins.splice(i,1); localStorage.setItem("nomas_pins",JSON.stringify(pins)); renderPins()}
+function renderCatCards(){
+ document.getElementById("catCards").innerHTML=CATS.map(c=>{
+  let img=catImages[c]||"https://via.placeholder.com/300x180/ff7a00/ffffff?text="+encodeURIComponent(c);
+  return `<div class="cat-card ${c===activeCat?'active':''}"><img src="${img}" onclick="setCat('${c}')"><div class="label" onclick="setCat('${c}')">${c}</div>${c!=='All'?`<div class="upload" onclick="pickImage('${c}')">📷 Upload Picture</div>`:''}</div>`
+ }).join('');
+}
+function pickImage(cat){uploadCat=cat; document.getElementById("catFile").click();}
+document.getElementById("catFile").addEventListener("change",function(e){let f=e.target.files[0]; if(!f) return; let r=new FileReader(); r.onload=function(){catImages[uploadCat]=r.result; localStorage.set
