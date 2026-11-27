@@ -6,78 +6,111 @@
 <title>NOMA'S Kitchen Express - POS</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,Helvetica,sans-serif}
-body{background:#0f0f0f;color:#fff;display:flex;flex-direction:column;height:100vh}
+body{background:#0f0f0f;color:#fff}
 header{background:#000;padding:12px 18px;display:flex;align-items:center;gap:14px;border-bottom:3px solid #ff7a00;position:sticky;top:0;z-index:10}
 header img{width:58px;height:58px;border-radius:50%;border:3px solid #ff7a00;object-fit:cover;background:#000}
 header h1{font-size:22px;line-height:1} header h1 span{color:#ff7a00}
-header p{font-size:12px;color:#ccc}
-header .topbtn{margin-left:auto;display:flex;gap:8px}
+header .topbtn{margin-left:auto;display:flex;gap:8px;align-items:center}
 button{cursor:pointer;border:none;border-radius:12px;padding:10px 14px;font-weight:800}
 .btn-orange{background:#ff7a00;color:#fff} .btn-dark{background:#222;color:#fff;border:1px solid #444}
 .btn-green{background:#1db954;color:#fff} .btn-red{background:#e11d48;color:#fff}
-.main{flex:1;display:flex;gap:14px;padding:14px;overflow:hidden}
-.left{flex:1;overflow-y:auto}
-.cats{display:flex;gap:8px;flex-wrap:wrap;margin-bottom:12px}
-.cats button{background:#222;color:#fff} .cats button.active{background:#ff7a00}
+.main{display:flex;gap:14px;padding:14px}
+.left{flex:1}
+.cat-cards{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:12px;margin-bottom:14px}
+.cat-card{background:#1a1a1a;border:2px solid #2a2a2a;border-radius:16px;overflow:hidden;cursor:pointer}
+.cat-card.active{border-color:#ff7a00}
+.cat-card img{width:100%;height:110px;object-fit:cover;background:#333;display:block}
+.cat-card .label{padding:10px;text-align:center;font-weight:900}
+.cat-card .upload{font-size:11px;color:#ff9d4d;text-align:center;padding:0 0 8px;cursor:pointer;text-decoration:underline}
 .grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
 .card{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:12px}
-.card h3{font-size:14px;min-height:38px} .card small{color:#aaa;font-size:11px;display:block;margin:4px 0 8px;line-height:1.4}
+.card h3{font-size:14px;min-height:38px} .card small{color:#aaa;font-size:11px;display:block;margin:4px 0 8px}
 .card .price{color:#ffb347;font-size:18px;font-weight:900}
 .card .row{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
-.stock{font-size:11px;color:#7CFC00}
-.right{width:360px;background:#fff;color:#111;border-radius:18px;display:flex;flex-direction:column;overflow:hidden;flex-shrink:0}
-.right h2{background:#000;color:#fff;padding:14px;font-size:18px} .right h2 span{color:#ff7a00}
-#cart{flex:1;overflow-y:auto;padding:12px}
+.right{width:360px;background:#fff;color:#111;border-radius:18px;display:flex;flex-direction:column;flex-shrink:0;position:sticky;top:90px;height:fit-content;max-height:calc(100vh - 110px)}
+.right-top{text-align:center;padding:14px 12px 6px;border-bottom:2px dashed #ccc}
+.right-top img{width:80px;height:80px;border-radius:50%;border:3px solid #ff7a00;object-fit:cover}
+.right-top h2{font-size:18px;color:#000;margin:6px 0 2px} .right-top h2 span{color:#ff7a00}
+.right-top p{font-size:11px;color:#555;line-height:1.5}
+#cart{max-height:300px;overflow-y:auto;padding:12px}
 .cart-item{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed #ddd}
-.cart-item b{font-size:13px} .qty{display:flex;gap:6px;align-items:center}
-.qty button{width:28px;height:28px;padding:0;background:#eee}
+.qty{display:flex;gap:6px;align-items:center} .qty button{width:28px;height:28px;padding:0;background:#eee}
 .totals{padding:12px;border-top:2px solid #000}
 .totals div{display:flex;justify-content:space-between;margin:4px 0;font-weight:700}
-.totals .grand{font-size:20px}
 input,select{width:100%;padding:11px;border-radius:10px;border:1px solid #ccc;margin:6px 0;font-size:14px}
 .receipt-btns{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:0 12px 12px}
-.modal{position:fixed;inset:0;background:rgba(0,0,0,.7);display:none;align-items:center;justify-content:center;padding:16px}
+.modal{position:fixed;inset:0;background:rgba(0,0,0,.85);display:none;align-items:center;justify-content:center;padding:16px;z-index:99}
 .modal.open{display:flex} .modal-box{background:#fff;color:#111;width:100%;max-width:720px;max-height:90vh;overflow:auto;border-radius:18px;padding:18px}
 table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;border-bottom:1px solid #eee;text-align:left}
-@media(max-width:900px){.main{flex-direction:column;overflow:auto}.right{width:100%}}
+#login{position:fixed;inset:0;background:#0f0f0f;z-index:200;display:flex;align-items:center;justify-content:center;padding:16px}
+.login-box{background:#1a1a1a;border:2px solid #ff7a00;border-radius:22px;padding:26px;width:100%;max-width:380px;text-align:center}
+.login-box img{width:120px;height:120px;border-radius:50%;border:4px solid #ff7a00;object-fit:cover}
+.login-box h1{margin:12px 0 4px} .login-box h1 span{color:#ff7a00}
+.login-box p{color:#aaa;font-size:13px;margin-bottom:14px}
+.login-box input{background:#fff}
+@media(max-width:900px){.main{flex-direction:column}.right{width:100%;position:static}}
 </style>
 </head>
 <body>
+
+<div id="login">
+<div class="login-box">
+<img src="logo.png" alt="NOMA'S">
+<h1>NOMA'S <span>Kitchen Express</span></h1>
+<p>Staff Login • MUSINA POS</p>
+<input id="cashierName" placeholder="Cashier Name e.g. Noma">
+<input id="cashierPin" type="password" placeholder="PIN e.g. 1234" inputmode="numeric">
+<button class="btn-orange" style="width:100%;padding:14px;font-size:16px" onclick="doLogin()">🔓 Log In</button>
+<p style="margin-top:12px;font-size:11px">Default PIN for testing: Name: Admin PIN: 1234<br>Change PINs in Management after login</p>
+</div>
+</div>
+
 <header>
 <img src="logo.png" alt="NOMA'S">
-<div><h1>NOMA'S <span>Kitchen Express</span></h1><p>Ext 9 opposite base camp / police station • 08:30 - 21:00 • WhatsApp 064 973 7309 • Calls 079 310 3960 • Delivery R30</p></div>
-<div class="topbtn"><button class="btn-orange" onclick="openManage()">⚙️ Management</button><button class="btn-dark" onclick="openReports()">📊 Reports</button></div>
+<div><h1>NOMA'S <span>Kitchen Express</span></h1><p id="who">Cashier: -</p></div>
+<div class="topbtn"><button class="btn-orange" onclick="openManage()">⚙️ Management</button><button class="btn-dark" onclick="openReports()">📊 Reports</button><button class="btn-red" onclick="logout()">Logout</button></div>
 </header>
 
 <div class="main">
 <div class="left">
-<div class="cats" id="cats"></div>
+<div class="cat-cards" id="catCards"></div>
 <div class="grid" id="grid"></div>
 </div>
 
 <div class="right">
-<h2>🧾 Receipt <span id="orderNo">#001</span></h2>
+<div class="right-top">
+<img src="logo.png" alt="NOMA'S">
+<h2>NOMA'S <span>Kitchen Express</span></h2>
+<p>Ext 9 opposite base camp / police station<br>08:30 - 21:00<br>WhatsApp 064 973 7309 • Calls 079 310 3960<br>Delivery R30 • Place order 20 min before</p>
+<p style="font-weight:800;color:#000;margin-top:6px">🧾 Receipt <span id="orderNo">#001</span> • <span id="receiptCashier">Cashier: -</span></p>
+</div>
 <div id="cart"></div>
 <div class="totals">
 <div><span>Subtotal</span><span id="sub">R0</span></div>
 <div><span>Delivery</span><span><select id="delivery" onchange="renderCart()"><option value="0">Pickup - R0</option><option value="30">Delivery - R30</option></select></span></div>
-<div class="grand"><span>TOTAL</span><span id="total">R0</span></div>
-<input id="cash" type="number" placeholder="Cash Given e.g. 200" oninput="calcChange()">
-<div><span>Change</span><span id="change">R0</span></div>
+<div><span>Payment</span><span><select id="payMethod" onchange="renderCart()"><option>Cash</option><option>Card</option></select></span></div>
+<div style="font-size:20px"><span>TOTAL</span><span id="total">R0</span></div>
+<input id="cash" type="number" placeholder="Cash Given e.g. 300" oninput="calcChange()">
+<div style="background:#fff3e0;padding:8px;border-radius:8px"><span>Cash Given</span><span id="cashShow">R0</span></div>
+<div style="background:#e8f5e9;padding:8px;border-radius:8px;font-size:18px"><span>💵 Change to Client</span><span id="change">R0</span></div>
 </div>
 <div class="receipt-btns">
 <button class="btn-red" onclick="clearCart()">Clear</button>
 <button class="btn-green" onclick="checkout()">✅ Complete Sale & Print</button>
 </div>
-<p style="padding:0 12px 12px;font-size:11px;color:#666;text-align:center">Place order 20 min before • Thank you for supporting NOMA'S!</p>
+<p style="padding:0 12px 12px;font-size:11px;color:#666;text-align:center">Thank you for supporting NOMA'S!<br>Designed by MUSINA POS</p>
 </div>
 </div>
 
 <div class="modal" id="manageModal"><div class="modal-box">
-<h2>Management - Stock & Items</h2><p style="font-size:13px;color:#555">Stock deducts automatically when you sell. Edit stock here.</p>
+<h2>Management - Stock, Items & PINs</h2>
+<h3 style="margin-top:14px">👩‍🍳 Staff PINs</h3>
+<div style="display:flex;gap:8px"><input id="pinName" placeholder="Cashier Name"><input id="pinCode" placeholder="PIN" style="width:120px"><button class="btn-orange" onclick="addPin()">+ Add PIN</button></div>
+<div id="pinList" style="margin:10px 0"></div>
+<h3>📦 Stock & Items</h3>
 <table><thead><tr><th>Item</th><th>Price</th><th>Stock</th><th>Action</th></tr></thead><tbody id="manageBody"></tbody></table>
 <h3 style="margin-top:16px">Add New Item</h3>
-<input id="newName" placeholder="Item name"><input id="newPrice" type="number" placeholder="Price"><input id="newStock" type="number" placeholder="Stock e.g. 50"><select id="newCat"><option>Kota's</option><option>Pap & Meals</option><option>Wraps</option><option>Chips & Extras</option><option>Wings & Ribs</option></select>
+<input id="newName" placeholder="Item name"><input id="newPrice" type="number" placeholder="Price"><input id="newStock" type="number" placeholder="Stock"><select id="newCat"><option>Kota's</option><option>Pap & Meals</option><option>Wraps</option><option>Chips & Extras</option><option>Wings & Ribs</option></select>
 <button class="btn-orange" onclick="addItem()">+ Add Item</button>
 <button class="btn-dark" onclick="closeModal('manageModal')" style="float:right">Close</button>
 </div></div>
@@ -85,14 +118,15 @@ table{width:100%;border-collapse:collapse;font-size:13px} th,td{padding:8px;bord
 <div class="modal" id="reportModal"><div class="modal-box">
 <h2>Reports & Sales History</h2>
 <div id="reportSummary" style="background:#fff3e0;padding:12px;border-radius:12px;margin:10px 0;font-weight:800"></div>
-<table><thead><tr><th>Date</th><th>Items</th><th>Total</th><th>Cash / Change</th></tr></thead><tbody id="salesBody"></tbody></table>
+<table><thead><tr><th>Date</th><th>Items</th><th>Total</th><th>Payment</th></tr></thead><tbody id="salesBody"></tbody></table>
 <button class="btn-red" onclick="clearSales()">Clear All Sales</button>
 <button class="btn-dark" onclick="closeModal('reportModal')" style="float:right">Close</button>
 </div></div>
 
+<input type="file" id="catFile" accept="image/*" style="display:none">
+
 <script>
-let PRODUCTS = [
- // Kota's
+let PRODUCTS=[
  {id:1,cat:"Kota's",name:"Kota 1 - Chips, Polony, Achar",desc:"Chips, Polony, Achar",price:16,stock:50},
  {id:2,cat:"Kota's",name:"Kota 2 - Chips, Polony, Half Vienna",desc:"Chips, Polony, Half Vienna",price:20,stock:50},
  {id:3,cat:"Kota's",name:"Kota 3 - Chips, Polony, Achar, Lettuce, Full Vienna, Cheese",desc:"Chips, Polony, Achar, Lettuce, Full Vienna, Cheese",price:25,stock:50},
@@ -100,83 +134,4 @@ let PRODUCTS = [
  {id:5,cat:"Kota's",name:"Kota 5 - Chips, Achar, Polony, Egg, Full Russian, Lettuce, Cheese",desc:"Chips, Achar, Polony, Egg, Full Russian, Lettuce, Cheese",price:35,stock:50},
  {id:6,cat:"Kota's",name:"Kota 6 - Chips, Achar, Polony, Egg, Half Vienna, Half Russian, Lettuce",desc:"Chips, Achar, Polony, Egg, Half Vienna, Half Russian, Lettuce",price:40,stock:50},
  {id:7,cat:"Kota's",name:"Kota 7 - Chips, Achar, Polony, Egg, Full Vienna, Half Russian, Burger Patty, Lettuce",desc:"Chips, Achar, Polony, Egg, Full Vienna, Half Russian, Burger Patty, Lettuce",price:45,stock:50},
- {id:8,cat:"Kota's",name:"Kota 8 - Chips, Achar, Polony, Egg, Half Vienna, Full Russian, Lettuce, Burger Patty, Nugget",desc:"Chips, Achar, Polony, Egg, Half Vienna, Full Russian, Lettuce, Burger Patty, Nugget",price:50,stock:50},
- {id:9,cat:"Kota's",name:"Kota 9 - Chips, Wors, Lettuce, Cheese, Full Vienna, Full Russian, Burger Patty, Egg, Cucumber",desc:"Chips, Wors, Lettuce, Cheese, Full Vienna, Full Russian, Burger Patty, Egg, Cucumber",price:80,stock:30},
- {id:10,cat:"Kota's",name:"Kota 10 - Chips, Egg, Lettuce, Cheese, Full Vienna, Full Russian, Wors, Nugget, Burger Patty, Cucumber",desc:"Chips, Egg, Lettuce, Cheese, Full Vienna, Full Russian, Wors, Nugget, Burger Patty, Egg, Cucumber",price:95,stock:30},
- // Pap & Meals
- {id:11,cat:"Pap & Meals",name:"Pap & Grilled Chicken - Half",desc:"Pap & Grilled Chicken",price:55,stock:30},
- {id:12,cat:"Pap & Meals",name:"Pap & Grilled Chicken - Full",desc:"Pap & Grilled Chicken",price:75,stock:30},
- {id:13,cat:"Pap & Meals",name:"Pap & Steak - Half",desc:"Pap & Steak",price:75,stock:20},
- {id:14,cat:"Pap & Meals",name:"Pap & Steak - Full",desc:"Pap & Steak",price:140,stock:20},
- {id:15,cat:"Pap & Meals",name:"Pap & Gango - Half",desc:"Pap & Gango",price:55,stock:30},
- {id:16,cat:"Pap & Meals",name:"Pap & Gango - Full",desc:"Pap & Gango",price:95,stock:30},
- {id:17,cat:"Pap & Meals",name:"Pap & Mix Chicken Feet - Small",desc:"Pap & Mix Chicken Feet",price:30,stock:30},
- {id:18,cat:"Pap & Meals",name:"Pap & Mix Chicken Feet - Large",desc:"Pap & Mix Chicken Feet",price:60,stock:30},
- // Wraps
- {id:19,cat:"Wraps",name:"Wrap",desc:"Wrap",price:60,stock:30},
- {id:20,cat:"Wraps",name:"Chicken & Mayo Wrap",desc:"Chicken & Mayo Wrap",price:65,stock:30},
- // Chips & Extras
- {id:21,cat:"Chips & Extras",name:"Medium Chips",desc:"Medium Chips",price:25,stock:50},
- {id:22,cat:"Chips & Extras",name:"Large Chips",desc:"Large Chips",price:30,stock:50},
- {id:23,cat:"Chips & Extras",name:"Vienna",desc:"Extra Vienna",price:7,stock:100},
- {id:24,cat:"Chips & Extras",name:"Russian",desc:"Extra Russian",price:12,stock:100},
- {id:25,cat:"Chips & Extras",name:"Achar",desc:"Extra Achar",price:6,stock:100},
- // Wings & Ribs
- {id:26,cat:"Wings & Ribs",name:"2x Wings",desc:"2x Wings",price:25,stock:50},
- {id:27,cat:"Wings & Ribs",name:"4x Wings",desc:"4x Wings",price:45,stock:50},
- {id:28,cat:"Wings & Ribs",name:"6x Wings",desc:"6x Wings",price:70,stock:50},
- {id:29,cat:"Wings & Ribs",name:"2x Ribs",desc:"2x Ribs",price:35,stock:40},
- {id:30,cat:"Wings & Ribs",name:"4x Ribs",desc:"4x Ribs",price:65,stock:40},
- {id:31,cat:"Wings & Ribs",name:"6x Ribs",desc:"6x Ribs",price:85,stock:40},
-];
-let CATS=["All","Kota's","Pap & Meals","Wraps","Chips & Extras","Wings & Ribs"];
-let activeCat="All"; let cart={};
-let saved=JSON.parse(localStorage.getItem("nomas_products")||"null"); if(saved) PRODUCTS=saved;
-let sales=JSON.parse(localStorage.getItem("nomas_sales")||"[]");
-function saveProducts(){localStorage.setItem("nomas_products",JSON.stringify(PRODUCTS))}
-function renderCats(){document.getElementById("cats").innerHTML=CATS.map(c=>`<button class="${c===activeCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join('')}
-function setCat(c){activeCat=c;renderCats();renderGrid()}
-function renderGrid(){
- let list=PRODUCTS.filter(p=>activeCat==="All"||p.cat===activeCat);
- document.getElementById("grid").innerHTML=list.map(p=>`
- <div class="card"><h3>${p.name}</h3><small>${p.desc}</small><div class="row"><span class="price">R${p.price}</span><span class="stock">Stock: ${p.stock}</span></div><button class="btn-orange" style="width:100%;margin-top:8px" onclick="addToCart(${p.id})">+ Add to Receipt</button></div>`).join('');
-}
-function addToCart(id){let p=PRODUCTS.find(x=>x.id===id); if(p.stock<=0) return alert("Out of stock!"); cart[id]=(cart[id]||0)+1; renderCart()}
-function changeQty(id,d){cart[id]=(cart[id]||0)+d; if(cart[id]<=0) delete cart[id]; renderCart()}
-function renderCart(){
- let html=""; let sub=0;
- for(let id in cart){let p=PRODUCTS.find(x=>x.id==id); let q=cart[id]; let line=p.price*q; sub+=line;
- html+=`<div class="cart-item"><div><b>${p.name}</b><br><small>R${p.price} x ${q} = R${line}</small></div><div class="qty"><button onclick="changeQty(${id},-1)">-</button><b>${q}</b><button onclick="changeQty(${id},1)">+</button></div></div>`}
- document.getElementById("cart").innerHTML=html||"<p style='text-align:center;color:#888;padding:20px'>No items yet. Tap an item to add.</p>";
- let del=parseInt(document.getElementById("delivery").value||0); let total=sub+del;
- document.getElementById("sub").innerText="R"+sub; document.getElementById("total").innerText="R"+total; calcChange(); return total;
-}
-function calcChange(){let total=renderTotalOnly(); let cash=parseFloat(document.getElementById("cash").value||0); document.getElementById("change").innerText="R"+Math.max(0,cash-total)}
-function renderTotalOnly(){let sub=0; for(let id in cart){let p=PRODUCTS.find(x=>x.id==id); sub+=p.price*cart[id]} let del=parseInt(document.getElementById("delivery").value||0); return sub+del}
-function clearCart(){cart={}; renderCart(); document.getElementById("cash").value=""}
-function checkout(){
- if(Object.keys(cart).length===0) return alert("Add items first");
- let total=renderTotalOnly(); let cash=parseFloat(document.getElementById("cash").value||0); let change=Math.max(0,cash-total);
- let items=Object.entries(cart).map(([id,q])=>{let p=PRODUCTS.find(x=>x.id==id); return {name:p.name,price:p.price,qty:q}}).map(i=>`${i.qty} x ${i.name} - R${i.price*i.qty}`).join("\n");
- // deduct stock + record sale
- for(let id in cart){let p=PRODUCTS.find(x=>x.id==id); p.stock-=cart[id]}
- saveProducts();
- sales.push({date:new Date().toLocaleString(),items:items,total:total,cash:cash,change:change});
- localStorage.setItem("nomas_sales",JSON.stringify(sales));
- let orderNo="#"+String(sales.length+1).padStart(3,'0'); document.getElementById("orderNo").innerText=orderNo;
- let receipt=`NOMA'S KITCHEN EXPRESS\nExt 9 opposite base camp / police station\nTel: 064 973 7309 / 079 310 3960\n--------------------------\nOrder ${orderNo}\n${new Date().toLocaleString()}\n--------------------------\n${items}\n--------------------------\nTOTAL: R${total}\nCash: R${cash}  Change: R${change}\nThank you! Place order 20 min before.`;
- let w=window.open('','_blank'); w.document.write(`<pre style="font-family:monospace;font-size:16px">${receipt}</pre>`); w.print();
- clearCart(); renderGrid();
-}
-function openManage(){renderManage(); document.getElementById("manageModal").classList.add("open")}
-function renderManage(){document.getElementById("manageBody").innerHTML=PRODUCTS.map(p=>`<tr><td>${p.name}</td><td>R${p.price}</td><td><input type="number" value="${p.stock}" onchange="updateStock(${p.id},this.value)" style="width:70px"></td><td><button class="btn-red" onclick="deleteItem(${p.id})">Delete</button></td></tr>`).join('')}
-function updateStock(id,v){let p=PRODUCTS.find(x=>x.id===id); p.stock=parseInt(v); saveProducts(); renderGrid()}
-function deleteItem(id){PRODUCTS=PRODUCTS.filter(x=>x.id!==id); saveProducts(); renderManage(); renderGrid()}
-function addItem(){let n=document.getElementById("newName").value; let pr=parseFloat(document.getElementById("newPrice").value); let st=parseInt(document.getElementById("newStock").value); let c=document.getElementById("newCat").value; if(!n||!pr) return alert("Fill name & price"); PRODUCTS.push({id:Date.now(),cat:c,name:n,desc:n,price:pr,stock:st||50}); saveProducts(); renderManage(); renderGrid(); alert("Added!")}
-function openReports(){let total=sales.reduce((a,s)=>a+s.total,0); document.getElementById("reportSummary").innerText=`Total Sales: ${sales.length} orders • Total Revenue: R${total}`; document.getElementById("salesBody").innerHTML=sales.map(s=>`<tr><td>${s.date}</td><td><pre style="white-space:pre-wrap;font-size:11px">${s.items}</pre></td><td><b>R${s.total}</b></td><td>Cash R${s.cash} / Change R${s.change}</td></tr>`).join('')||"<tr><td colspan=4>No sales yet</td></tr>"; document.getElementById("reportModal").classList.add("open")}
-function clearSales(){if(confirm("Clear all sales?")){sales=[]; localStorage.setItem("nomas_sales","[]"); openReports()}}
-function closeModal(id){document.getElementById(id).classList.remove("open")}
-renderCats(); renderGrid(); renderCart();
-</script>
-</body>
-</html>
+ {id:8,cat:"Kota's",
