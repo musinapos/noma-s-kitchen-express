@@ -6,70 +6,71 @@
 <title>Noma's Kitchen Express - STAFF POS</title>
 <style>
 *{box-sizing:border-box;margin:0;padding:0;font-family:Arial,sans-serif}
-body{background:#f7f7f7;color:#111}
-button{cursor:pointer;border:0;font-weight:800}
-.thick{padding:16px 12px;border-radius:14px;font-size:16px;box-shadow:0 4px 0 #00000022}
-/* LOCK */
+body{background:#f2f2f2;color:#111}
+button{cursor:pointer;border:0;font-weight:900}
+.thick{padding:22px 12px;border-radius:18px;font-size:19px;box-shadow:0 6px 0 rgba(0,0,0,0.18);border:2px solid #111}
+.thick:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,0.18)}
 #lock{position:fixed;inset:0;background:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
-#lock img{width:110px;height:110px;object-fit:cover;border-radius:50%;background:#eee;border:4px solid #111}
+#lock img{width:120px;height:120px;object-fit:cover;border-radius:50%;background:#eee;border:5px solid #111}
 #lock h1{font-size:26px;margin:12px 0 4px}
 #lock p{color:#666;font-size:13px;margin-bottom:18px}
-#pinDisplay{font-size:28px;letter-spacing:12px;background:#f1f1f1;padding:12px 20px;border-radius:12px;width:230px;text-align:center;margin-bottom:14px;border:2px solid #111}
-.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;width:230px}
-.keypad button{background:#111;color:#fff;padding:18px 0;border-radius:14px;font-size:20px}
+#pinDisplay{font-size:30px;letter-spacing:14px;background:#f1f1f1;padding:14px 20px;border-radius:14px;width:250px;text-align:center;margin-bottom:14px;border:3px solid #111}
+.keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:260px}
+.keypad button{background:#111;color:#fff;padding:22px 0;border-radius:18px;font-size:24px;border:3px solid #111}
 .keypad button.grey{background:#e8e8e8;color:#111}
-.keypad button.green{background:#1f9d55;color:#fff}
+.keypad button.green{background:#1f9d55;color:#fff;border-color:#111}
 #pinMsg{color:#d32f2f;font-size:13px;height:18px;margin-top:8px}
-/* HEADER */
 header{background:#111;color:#fff;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
-header img{width:56px;height:56px;object-fit:cover;border-radius:50%;background:#fff;border:2px solid #fff}
-header h1{font-size:18px}
-header p{font-size:12px;color:#ccc}
-.topbar{display:flex;gap:8px;padding:10px;background:#fff;position:sticky;top:80px;z-index:9;overflow-x:auto}
-.topbar button{white-space:nowrap;padding:11px 14px;border-radius:999px;background:#e8e8e8;color:#111;font-size:13px}
+header img{width:60px;height:60px;object-fit:cover;border-radius:50%;background:#fff;border:3px solid #fff}
+header h1{font-size:18px}header p{font-size:12px;color:#ccc}
+.topbar{display:flex;gap:10px;padding:12px;background:#fff;position:sticky;top:84px;z-index:9;overflow-x:auto}
+.topbar button{white-space:nowrap;padding:16px 18px;border-radius:999px;background:#e8e8e8;color:#111;font-size:15px;border:2px solid #111}
 .topbar button.active{background:#111;color:#fff}
 .topbar button.green{background:#1f9d55;color:#fff}
 .topbar button.orange{background:#ff6b00;color:#fff}
-.main{display:flex;flex-direction:column;gap:12px;padding:12px;padding-bottom:150px}
+.main{display:flex;flex-direction:column;gap:12px;padding:12px;padding-bottom:160px}
 @media(min-width:800px){.main{flex-direction:row}.left{flex:2}.right{flex:1}}
-.cats{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
-.cats button{border:2px solid #111;background:#fff;padding:10px 14px;border-radius:20px;white-space:nowrap;font-weight:700}
+.cats{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
+.cats button{border:3px solid #111;background:#fff;padding:14px 18px;border-radius:999px;white-space:nowrap;font-weight:900;font-size:15px}
 .cats button.active{background:#111;color:#fff}
-.grid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:10px}
+.grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
 @media(min-width:600px){.grid{grid-template-columns:1fr 1fr 1fr}}
-.card{background:#fff;border-radius:16px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,.08);border:1px solid #eee}
-.card-img{height:110px;background:#ddd;display:flex;align-items:center;justify-content:center;font-weight:800;font-size:17px;text-align:center;padding:8px}
-.card-img img{width:100%;height:100%;object-fit:cover;display:block}
-.card-body{padding:10px}.card-body h3{font-size:15px}.card-body p{font-size:12px;color:#666;margin:4px 0}
-.price{font-weight:800;font-size:17px}
-.add{margin-top:8px;width:100%;background:#111;color:#fff;padding:12px;border-radius:12px}
-.bill{background:#fff;border-radius:18px;padding:16px;box-shadow:0 2px 12px rgba(0,0,0,.08);position:sticky;top:140px}
+/* CARD ITSELF HAS PICTURE - YOUR UPLOADED PICTURE ON TOP */
+.card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.1);border:2px solid #111}
+.card-photo{width:100%;height:150px;object-fit:cover;display:block;background:#ddd}
+.card-body{padding:14px}
+.card-body h3{font-size:18px}
+.card-body p{font-size:13px;color:#666;margin:5px 0}
+.price{font-weight:900;font-size:22px}
+.add{margin-top:10px;width:100%;background:#111;color:#fff;padding:18px;border-radius:16px;font-size:18px;border:3px solid #111;box-shadow:0 5px 0 rgba(0,0,0,0.2)}
+.bill{background:#fff;border-radius:20px;padding:18px;box-shadow:0 2px 12px rgba(0,0,0,0.08);position:sticky;top:145px;border:2px solid #ddd}
 .bill h2{font-size:18px;display:flex;justify-content:space-between}
-.bill h2 span{font-size:12px;background:#111;color:#fff;padding:5px 10px;border-radius:20px}
-.cartItem{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee;gap:8px}
-.qty button{padding:7px 12px;border-radius:10px;background:#e8e8e8}
-.qty button.plus{background:#111;color:#fff}.qty button.minus{background:#fff;border:2px solid #111}
-.remove{color:#d32f2f;background:none;font-size:13px}
-input,select{width:100%;padding:13px;margin:6px 0;border:2px solid #ddd;border-radius:12px;font-size:14px;background:#fff}
-label{font-size:12px;font-weight:800;color:#555}
-.totals{margin-top:10px;font-size:14px}.totals div{display:flex;justify-content:space-between;padding:4px 0}
-.totals .grand{font-size:19px;font-weight:900;border-top:2px dashed #111;padding-top:8px}
-.paygrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-top:10px}
-.paygrid button{padding:14px;border-radius:12px;background:#e8e8e8}
+.bill h2 span{font-size:12px;background:#111;color:#fff;padding:6px 12px;border-radius:20px}
+.cartItem{display:flex;justify-content:space-between;align-items:center;padding:12px 0;border-bottom:1px solid #eee;gap:8px}
+.qty button{padding:10px 14px;border-radius:12px;background:#e8e8e8;font-size:16px;border:2px solid #111}
+.qty button.plus{background:#111;color:#fff}
+.qty button.minus{background:#fff;border:2px solid #111}
+.remove{color:#d32f2f;background:none;font-size:14px}
+input,select{width:100%;padding:15px;margin:6px 0;border:3px solid #ddd;border-radius:14px;font-size:15px;background:#fff}
+label{font-size:12px;font-weight:900;color:#555}
+.totals{margin-top:10px;font-size:15px}.totals div{display:flex;justify-content:space-between;padding:5px 0}
+.totals .grand{font-size:21px;font-weight:900;border-top:3px dashed #111;padding-top:10px}
+.paygrid{display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin-top:10px}
+.paygrid button{padding:20px 6px;border-radius:16px;background:#e8e8e8;font-size:16px;border:3px solid #111}
 .paygrid button.active{background:#111;color:#fff}
-.actiongrid{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-top:12px}
-.btn-black{background:#111;color:#fff}.btn-grey{background:#e8e8e8;color:#111}.btn-green{background:#1f9d55;color:#fff}.btn-white{background:#fff;border:2px solid #111;color:#111}.btn-orange{background:#ff6b00;color:#fff}
-.cartbar{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:12px;display:flex;justify-content:space-between;align-items:center;z-index:15}
-.cartbar button{background:#fff;color:#111;padding:11px 18px;border-radius:10px}
-.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,.6);z-index:30;align-items:flex-end;justify-content:center}
+.actiongrid{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:14px}
+.btn-black{background:#111;color:#fff}.btn-grey{background:#e8e8e8;color:#111}.btn-green{background:#1f9d55;color:#fff}.btn-white{background:#fff;border:3px solid #111;color:#111}.btn-orange{background:#ff6b00;color:#fff}
+.cartbar{position:fixed;bottom:0;left:0;right:0;background:#111;color:#fff;padding:14px;display:flex;justify-content:space-between;align-items:center;z-index:15}
+.cartbar button{background:#fff;color:#111;padding:14px 20px;border-radius:12px;font-size:16px;border:3px solid #111}
+.modal{display:none;position:fixed;inset:0;background:rgba(0,0,0,0.6);z-index:30;align-items:flex-end;justify-content:center}
 .modal.open{display:flex}
-.modalInner{background:#fff;width:100%;max-width:540px;max-height:90vh;overflow:auto;border-radius:20px 20px 0 0;padding:18px}
-.close{float:right;border:0;background:#eee;padding:8px 14px;border-radius:10px}
+.modalInner{background:#fff;width:100%;max-width:540px;max-height:90vh;overflow:auto;border-radius:22px 22px 0 0;padding:18px}
+.close{float:right;border:0;background:#eee;padding:10px 16px;border-radius:10px;font-size:14px}
 .receipt{font-family:'Courier New',monospace;font-size:13px;white-space:pre-wrap;background:#f9f9f9;padding:14px;border-radius:12px;border:1px dashed #111}
-.kitchenItem{background:#f7f7f7;border:2px solid #111;border-radius:14px;padding:12px;margin-bottom:10px}
-.badge{display:inline-block;padding:4px 10px;border-radius:20px;font-size:11px;background:#111;color:#fff}
-.cashRow{display:flex;justify-content:space-between;align-items:center;padding:8px 0;border-bottom:1px solid #eee}
-.cashRow input{width:90px;margin:0;text-align:center}
+.kitchenItem{background:#f7f7f7;border:3px solid #111;border-radius:16px;padding:14px;margin-bottom:12px}
+.badge{display:inline-block;padding:5px 12px;border-radius:20px;font-size:11px;background:#111;color:#fff}
+.cashRow{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px solid #eee}
+.cashRow input{width:95px;margin:0;text-align:center}
 </style>
 </head>
 <body>
@@ -77,7 +78,7 @@ label{font-size:12px;font-weight:800;color:#555}
 <div id="lock">
   <img src="logo.png" onerror="this.style.display='none'">
   <h1>NOMA'S KITCHEN EXPRESS</h1>
-  <p>STAFF POS ONLY • Not For Customers<br>Enter PIN to Open Till</p>
+  <p>STAFF POS ONLY - Not For Customers<br>Enter PIN to Open Till</p>
   <div id="pinDisplay">••••</div>
   <div class="keypad">
     <button onclick="pressPin('1')">1</button><button onclick="pressPin('2')">2</button><button onclick="pressPin('3')">3</button>
@@ -91,8 +92,8 @@ label{font-size:12px;font-weight:800;color:#555}
 
 <header>
   <img src="logo.png" onerror="this.style.display='none'">
-  <div style="flex:1"><h1>NOMA'S KITCHEN EXPRESS</h1><p id="staffLabel">Cashier: Staff • Till Open</p></div>
-  <button onclick="lockPOS()" style="background:#fff;color:#111;padding:10px 14px;border-radius:10px">🔒 LOCK</button>
+  <div style="flex:1"><h1>NOMA'S KITCHEN EXPRESS</h1><p id="staffLabel">Cashier: Staff - Till Open</p></div>
+  <button onclick="lockPOS()" style="background:#fff;color:#111;padding:12px 16px;border-radius:12px;font-size:15px;border:3px solid #fff">🔒 LOCK</button>
 </header>
 
 <div class="topbar">
@@ -100,7 +101,7 @@ label{font-size:12px;font-weight:800;color:#555}
   <button onclick="showTab('kitchen',this)">👩‍🍳 KITCHEN <span id="kitchenCount"></span></button>
   <button onclick="showTab('sales',this)">📊 SALES</button>
   <button class="orange" onclick="openCashup()">💰 CASH-UP</button>
-  <button class="green" onclick="openDayEnd()">📋 DAY-END REPORT</button>
+  <button class="green" onclick="openDayEnd()">📋 DAY-END</button>
 </div>
 
 <div id="tab-pos" class="main">
@@ -117,7 +118,7 @@ label{font-size:12px;font-weight:800;color:#555}
       <div id="cartItems" style="margin-top:10px"><p style="color:#888">No items yet. Tap a menu item to add.</p></div>
       <div class="totals">
         <div><span>Subtotal</span><span id="subTotal">R0.00</span></div>
-        <div><span>Discount</span><span><input id="discount" type="number" value="0" style="width:80px;padding:6px;margin:0;text-align:right" oninput="updateBill()"></span></div>
+        <div><span>Discount</span><span><input id="discount" type="number" value="0" style="width:90px;padding:8px;margin:0;text-align:right" oninput="updateBill()"></span></div>
         <div class="grand"><span>TOTAL</span><span id="grandTotal">R0.00</span></div>
       </div>
       <label style="margin-top:10px">Payment Method</label>
@@ -126,14 +127,14 @@ label{font-size:12px;font-weight:800;color:#555}
         <button onclick="setPay('Card',this)">💳 CARD</button>
         <button onclick="setPay('EFT',this)">📱 EFT</button>
       </div>
-      <div id="cashBox"><label>Cash Tendered</label><input id="cashGiven" type="number" placeholder="e.g. 200" oninput="updateBill()"><div style="display:flex;justify-content:space-between;font-weight:800"><span>Change:</span><span id="changeAmt">R0.00</span></div></div>
+      <div id="cashBox"><label>Cash Tendered</label><input id="cashGiven" type="number" placeholder="e.g. 200" oninput="updateBill()"><div style="display:flex;justify-content:space-between;font-weight:900"><span>Change:</span><span id="changeAmt">R0.00</span></div></div>
       <div class="actiongrid">
         <button class="btn-green thick" onclick="checkout()">✔ COMPLETE SALE</button>
         <button class="btn-black thick" onclick="holdOrder()">⏸ HOLD</button>
         <button class="btn-grey thick" onclick="clearCart()">🗑 CLEAR</button>
         <button class="btn-white thick" onclick="printReceipt()">🧾 RECEIPT</button>
       </div>
-      <p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Staff POS Only • Customer orders come later via separate Delivery App</p>
+      <p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Staff POS Only - Customer App Comes Later</p>
     </div>
   </div>
 </div>
@@ -142,20 +143,18 @@ label{font-size:12px;font-weight:800;color:#555}
 
 <div id="tab-sales" class="main" style="display:none"><div style="width:100%;background:#fff;border-radius:16px;padding:16px"><h2>Today's Sales</h2>
   <div style="display:grid;grid-template-columns:1fr 1fr 1fr;gap:10px;margin:14px 0">
-    <div style="background:#111;color:#fff;padding:16px;border-radius:14px;text-align:center"><div style="font-size:12px">TOTAL SALES</div><div id="salesTotal" style="font-size:22px;font-weight:900">R0.00</div></div>
-    <div style="background:#e8e8e8;padding:16px;border-radius:14px;text-align:center"><div style="font-size:12px">ORDERS</div><div id="salesCount" style="font-size:22px;font-weight:900">0</div></div>
-    <div style="background:#1f9d55;color:#fff;padding:16px;border-radius:14px;text-align:center"><div style="font-size:12px">CASH / CARD+EFT</div><div id="salesSplit" style="font-size:14px;font-weight:800">R0 / R0</div></div>
+    <div style="background:#111;color:#fff;padding:18px;border-radius:16px;text-align:center"><div style="font-size:12px">TOTAL SALES</div><div id="salesTotal" style="font-size:24px;font-weight:900">R0.00</div></div>
+    <div style="background:#e8e8e8;padding:18px;border-radius:16px;text-align:center"><div style="font-size:12px">ORDERS</div><div id="salesCount" style="font-size:24px;font-weight:900">0</div></div>
+    <div style="background:#1f9d55;color:#fff;padding:18px;border-radius:16px;text-align:center"><div style="font-size:12px">CASH / CARD+EFT</div><div id="salesSplit" style="font-size:15px;font-weight:900">R0 / R0</div></div>
   </div>
   <button class="btn-black thick" style="width:100%" onclick="openDayEnd()">📋 VIEW DAY-END REPORT</button>
-  <button class="btn-orange thick" style="width:100%;margin-top:8px" onclick="openCashup()">💰 DO CASH-UP NOW</button>
+  <button class="btn-orange thick" style="width:100%;margin-top:10px" onclick="openCashup()">💰 DO CASH-UP NOW</button>
   <div id="salesList" style="margin-top:14px"></div></div></div>
 
 <div class="cartbar"><span id="cartTotal">Cart: R0.00 (0)</span><button onclick="document.querySelector('.bill').scrollIntoView({behavior:'smooth'})">VIEW BILL ↑</button></div>
 
-<!-- RECEIPT -->
 <div id="receiptModal" class="modal"><div class="modalInner"><button class="close" onclick="closeModal('receiptModal')">Close X</button><h2>Receipt</h2><div id="receiptText" class="receipt" style="margin-top:12px"></div><button class="btn-green thick" style="width:100%;margin-top:12px" onclick="window.print()">Print Receipt</button></div></div>
 
-<!-- CASH-UP MODAL -->
 <div id="cashupModal" class="modal"><div class="modalInner">
   <button class="close" onclick="closeModal('cashupModal')">Close X</button>
   <h2>💰 CASH-UP - End of Shift</h2><p style="color:#666;font-size:13px">Count cash in till. System will tell you if SHORT or OVER.</p>
@@ -163,30 +162,29 @@ label{font-size:12px;font-weight:800;color:#555}
     <div style="display:flex;justify-content:space-between"><span>Expected Cash (from sales)</span><b id="expectedCash">R0.00</b></div>
     <div style="display:flex;justify-content:space-between"><span>Expected Card</span><b id="expectedCard">R0.00</b></div>
     <div style="display:flex;justify-content:space-between"><span>Expected EFT</span><b id="expectedEFT">R0.00</b></div>
-    <div style="display:flex;justify-content:space-between"><span>Float (starting cash)</span><span><input id="floatAmt" type="number" value="200" style="width:90px;padding:6px;margin:0;text-align:right" oninput="calcCashup()"></span></div>
+    <div style="display:flex;justify-content:space-between"><span>Float (starting cash)</span><span><input id="floatAmt" type="number" value="200" style="width:95px;padding:8px;margin:0;text-align:right" oninput="calcCashup()"></span></div>
   </div>
   <h3 style="margin-top:14px">Count Cash in Till</h3>
   <div id="cashCountRows"></div>
-  <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900;margin-top:10px"><span>Cash Counted:</span><span id="countedTotal">R0.00</span></div>
-  <div style="display:flex;justify-content:space-between;font-size:18px;font-weight:900"><span>Variance:</span><span id="varianceAmt">R0.00</span></div>
-  <p id="varianceMsg" style="text-align:center;font-weight:800;margin-top:6px"></p>
+  <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:900;margin-top:10px"><span>Cash Counted:</span><span id="countedTotal">R0.00</span></div>
+  <div style="display:flex;justify-content:space-between;font-size:19px;font-weight:900"><span>Variance:</span><span id="varianceAmt">R0.00</span></div>
+  <p id="varianceMsg" style="text-align:center;font-weight:900;margin-top:6px"></p>
   <label>Cashier Name</label><input id="cashierName" placeholder="e.g. Noma">
   <label>Notes</label><input id="cashupNotes" placeholder="e.g. R50 missing / extra R20">
   <button class="btn-green thick" style="width:100%;margin-top:10px" onclick="completeCashup()">✔ COMPLETE CASH-UP & CLOSE DAY</button>
-  <button class="btn-grey thick" style="width:100%;margin-top:8px" onclick="shareCashup()">📤 SHARE CASH-UP ON WHATSAPP</button>
+  <button class="btn-grey thick" style="width:100%;margin-top:10px" onclick="shareCashup()">📤 SHARE CASH-UP ON WHATSAPP</button>
 </div></div>
 
-<!-- DAY-END MODAL -->
 <div id="dayEndModal" class="modal"><div class="modalInner">
   <button class="close" onclick="closeModal('dayEndModal')">Close X</button>
   <h2>📋 DAY-END REPORT (Z-Report)</h2><div id="dayEndText" class="receipt" style="margin-top:12px"></div>
   <button class="btn-green thick" style="width:100%;margin-top:12px" onclick="shareDayEnd()">📤 SHARE DAY-END ON WHATSAPP</button>
-  <button class="btn-black thick" style="width:100%;margin-top:8px" onclick="closeDay()">🔒 CLOSE DAY (Manager PIN)</button>
+  <button class="btn-black thick" style="width:100%;margin-top:10px" onclick="closeDay()">🔒 CLOSE DAY (Manager PIN)</button>
 </div></div>
 
 <script>
-let STAFF_PIN="1234", MANAGER_PIN="9999", pinInput="", currentRole="Staff", payMethod="Cash";
-let MENU=[
+var STAFF_PIN="1234", MANAGER_PIN="9999", pinInput="", currentRole="Staff", payMethod="Cash";
+var MENU=[
  {cat:"Kota's",name:"Kota - Regular",desc:"Chips, vienna, cheese, atchar",price:35,img:"kotas.jpg"},
  {cat:"Kota's",name:"Kota - Large",desc:"Double chips, 2 vienna, cheese",price:55,img:"kotas.jpg"},
  {cat:"Kota's",name:"Kota - Special",desc:"Chips, russian, egg, cheese",price:70,img:"kotas.jpg"},
@@ -201,96 +199,101 @@ let MENU=[
  {cat:"Chips & Extras",name:"Chips + Cheese",desc:"Chips with melted cheese",price:35,img:"chips.jpg"},
  {cat:"Wings & Ribs",name:"6 Wings + Chips",desc:"Spicy wings, chips",price:70,img:"wings.jpg"},
  {cat:"Wings & Ribs",name:"12 Wings",desc:"Spicy / BBQ wings",price:95,img:"wings.jpg"},
- {cat:"Wings & Ribs",name:"Ribs + Chips",desc:"BBQ ribs, chips",price:110,img:"wings.jpg"},
+ {cat:"Wings & Ribs",name:"Ribs + Chips",desc:"BBQ ribs, chips",price:110,img:"wings.jpg"}
 ];
-let currentCat="All", cart=[], orderCounter=1, kitchenOrders=[], sales=[], lastReceipt="", lastCashup="";
-let DENOMS=[200,100,50,20,10,5,2,1];
+var currentCat="All", cart=[], orderCounter=1, kitchenOrders=[], sales=[], lastReceipt="", lastCashup="", dayEndTxt="";
+var DENOMS=[200,100,50,20,10,5,2,1];
 function pressPin(n){if(pinInput.length<4){pinInput+=n;document.getElementById("pinDisplay").innerText="•".repeat(pinInput.length)+"•".repeat(4-pinInput.length);}}
 function clearPin(){pinInput="";document.getElementById("pinDisplay").innerText="••••";}
 function checkPin(){if(pinInput===STAFF_PIN){currentRole="Staff";unlock();}else if(pinInput===MANAGER_PIN){currentRole="Manager";unlock();}else{document.getElementById("pinMsg").innerText="Wrong PIN. Try again.";clearPin();}}
-function unlock(){document.getElementById("lock").style.display="none";document.getElementById("staffLabel").innerText="Cashier: "+currentRole+" • Till Open";clearPin();}
+function unlock(){document.getElementById("lock").style.display="none";document.getElementById("staffLabel").innerText="Cashier: "+currentRole+" - Till Open";clearPin();}
 function lockPOS(){document.getElementById("lock").style.display="flex";}
-function renderCats(){let cats=["All",...new Set(MENU.map(m=>m.cat))];document.getElementById("cats").innerHTML=cats.map(c=>`<button class="${c===currentCat?'active':''}" onclick="setCat('${c}')">${c}</button>`).join("");}
+function renderCats(){var cats=["All"];MENU.forEach(function(m){if(cats.indexOf(m.cat)===-1)cats.push(m.cat);});document.getElementById("cats").innerHTML=cats.map(function(c){return '<button class="'+(c===currentCat?'active':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>';}).join("");}
 function setCat(c){currentCat=c;renderCats();renderMenu();}
-function renderMenu(){let list=MENU.filter(m=>currentCat==="All"||m.cat===currentCat);document.getElementById("grid").innerHTML=list.map((m,i)=>{let idx=MENU.indexOf(m);return `<div class="card"><div class="card-img"><img src="${m.img}" onerror="this.onerror=null;this.src='logo.png';"></div><div class="card-body"><h3>${m.name}</h3><p>${m.desc}</p><div class="price">R${m.price}.00</div><button class="add" onclick="addToCart(${idx})">+ ADD</button></div></div>`}).join("");}
-function addToCart(idx){let f=cart.find(c=>c.idx===idx);if(f)f.qty++;else cart.push({idx,qty:1});updateBill();}
+function renderMenu(){
+  var list=MENU.filter(function(m){return currentCat==="All"||m.cat===currentCat;});
+  var html="";
+  list.forEach(function(m){
+    var idx=MENU.indexOf(m);
+    // YOUR UPLOADED PICTURE IS THE CARD ITSELF - ON TOP
+    html+='<div class="card"><img class="card-photo" src="'+m.img+'"><div class="card-body"><h3>'+m.name+'</h3><p>'+m.desc+'</p><div class="price">R'+m.price+'.00</div><button class="add" onclick="addToCart('+idx+')">+ ADD</button></div></div>';
+  });
+  document.getElementById("grid").innerHTML=html;
+}
+function addToCart(idx){var f=null;cart.forEach(function(c){if(c.idx===idx)f=c;});if(f)f.qty++;else cart.push({idx:idx,qty:1});updateBill();}
 function changeQty(i,d){cart[i].qty+=d;if(cart[i].qty<=0)cart.splice(i,1);updateBill();}
 function removeItem(i){cart.splice(i,1);updateBill();}
 function clearCart(){cart=[];updateBill();}
 function holdOrder(){if(!cart.length)return alert("Cart empty");alert("Order Held. Tap CLEAR to start new bill.");}
-function calcTotals(){let sub=cart.reduce((s,c)=>s+MENU[c.idx].price*c.qty,0);let disc=parseFloat(document.getElementById("discount").value||0);let total=Math.max(0,sub-disc);let cash=parseFloat(document.getElementById("cashGiven").value||0);let change=Math.max(0,cash-total);return{sub,disc,total,cash,change};}
+function calcTotals(){var sub=0;cart.forEach(function(c){sub+=MENU[c.idx].price*c.qty;});var disc=parseFloat(document.getElementById("discount").value||0);var total=Math.max(0,sub-disc);var cash=parseFloat(document.getElementById("cashGiven").value||0);var change=Math.max(0,cash-total);return{sub:sub,disc:disc,total:total,cash:cash,change:change};}
 function updateBill(){
   if(!cart.length)document.getElementById("cartItems").innerHTML="<p style='color:#888'>No items yet.</p>";
-  else document.getElementById("cartItems").innerHTML=cart.map((c,i)=>{let m=MENU[c.idx];return `<div class="cartItem"><div><b>${m.name}</b><br>R${m.price} x ${c.qty} = R${(m.price*c.qty).toFixed(2)}</div><div class="qty"><button class="minus" onclick="changeQty(${i},-1)">-</button> ${c.qty} <button class="plus" onclick="changeQty(${i},1)">+</button> <button class="remove" onclick="removeItem(${i})">✕</button></div></div>`}).join("");
-  let t=calcTotals();document.getElementById("subTotal").innerText="R"+t.sub.toFixed(2);document.getElementById("grandTotal").innerText="R"+t.total.toFixed(2);document.getElementById("changeAmt").innerText="R"+t.change.toFixed(2);
-  let count=cart.reduce((s,c)=>s+c.qty,0);document.getElementById("cartTotal").innerText=`Cart: R${t.total.toFixed(2)} (${count})`;document.getElementById("orderNo").innerText="ORDER #"+String(orderCounter).padStart(3,'0');
+  else{var h="";cart.forEach(function(c,i){var m=MENU[c.idx];h+='<div class="cartItem"><div><b>'+m.name+'</b><br>R'+m.price+' x '+c.qty+' = R'+(m.price*c.qty).toFixed(2)+'</div><div class="qty"><button class="minus" onclick="changeQty('+i+',-1)">-</button> '+c.qty+' <button class="plus" onclick="changeQty('+i+',1)">+</button> <button class="remove" onclick="removeItem('+i+')">✕</button></div></div>';});document.getElementById("cartItems").innerHTML=h;}
+  var t=calcTotals();document.getElementById("subTotal").innerText="R"+t.sub.toFixed(2);document.getElementById("grandTotal").innerText="R"+t.total.toFixed(2);document.getElementById("changeAmt").innerText="R"+t.change.toFixed(2);
+  var count=0;cart.forEach(function(c){count+=c.qty;});document.getElementById("cartTotal").innerText="Cart: R"+t.total.toFixed(2)+" ("+count+")";document.getElementById("orderNo").innerText="ORDER #"+String(orderCounter).padStart(3,'0');
 }
-function setPay(m,btn){payMethod=m;document.querySelectorAll(".paygrid button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");document.getElementById("cashBox").style.display=m==="Cash"?"block":"none";}
-function showTab(tab,btn){document.querySelectorAll(".topbar button").forEach(b=>b.classList.remove("active"));btn.classList.add("active");["pos","kitchen","sales"].forEach(t=>document.getElementById("tab-"+t).style.display=t===tab?"flex":"none");if(tab==="kitchen")renderKitchen();if(tab==="sales")renderSales();}
+function setPay(m,btn){payMethod=m;document.querySelectorAll(".paygrid button").forEach(function(b){b.classList.remove("active");});btn.classList.add("active");document.getElementById("cashBox").style.display=m==="Cash"?"block":"none";}
+function showTab(tab,btn){document.querySelectorAll(".topbar button").forEach(function(b){b.classList.remove("active");});btn.classList.add("active");["pos","kitchen","sales"].forEach(function(t){document.getElementById("tab-"+t).style.display=t===tab?"flex":"none";});if(tab==="kitchen")renderKitchen();if(tab==="sales")renderSales();}
 function checkout(){
   if(!cart.length)return alert("Cart is empty");
-  let t=calcTotals();let type=document.getElementById("orderType").value;let note=document.getElementById("orderNote").value||"";
-  let order={no:orderCounter,items:cart.map(c=>({name:MENU[c.idx].name,qty:c.qty,price:MENU[c.idx].price})),total:t.total,pay:payMethod,type,note,time:new Date().toLocaleTimeString(),status:"New"};
+  var t=calcTotals();var type=document.getElementById("orderType").value;var note=document.getElementById("orderNote").value||"";
+  var items=cart.map(function(c){return{name:MENU[c.idx].name,qty:c.qty,price:MENU[c.idx].price};});
+  var order={no:orderCounter,items:items,total:t.total,pay:payMethod,type:type,note:note,time:new Date().toLocaleTimeString(),status:"New"};
   kitchenOrders.push(order);sales.push(order);orderCounter++;buildReceipt(order,t);openModal('receiptModal');
   cart=[];document.getElementById("orderNote").value="";document.getElementById("cashGiven").value="";document.getElementById("discount").value="0";updateBill();renderKitchen();renderSales();
 }
 function buildReceipt(order,t){
-  let lines=`NOMA'S KITCHEN EXPRESS\nHot • Fresh • Fast • Soweto\n------------------------------\nOrder #${String(order.no).padStart(3,'0')}  ${order.time}\nCashier: ${currentRole}\nType: ${order.type} ${order.note?'- '+order.note:''}\n------------------------------\n`;
-  order.items.forEach(it=>lines+=`${it.qty} x ${it.name}  R${(it.qty*it.price).toFixed(2)}\n`);
-  lines+=`------------------------------\nTOTAL: R${order.total.toFixed(2)}\nPayment: ${order.pay}\n`;
-  if(order.pay==="Cash")lines+=`Cash: R${t.cash.toFixed(2)}\nChange: R${t.change.toFixed(2)}\n`;
-  lines+=`------------------------------\nThank you! Come again\n`;lastReceipt=lines;document.getElementById("receiptText").innerText=lines;
+  var lines="NOMA'S KITCHEN EXPRESS\nHot - Fresh - Fast - Soweto\n------------------------------\nOrder #"+String(order.no).padStart(3,'0')+"  "+order.time+"\nCashier: "+currentRole+"\nType: "+order.type+" "+(order.note?"- "+order.note:"")+"\n------------------------------\n";
+  order.items.forEach(function(it){lines+=it.qty+" x "+it.name+"  R"+(it.qty*it.price).toFixed(2)+"\n";});
+  lines+="------------------------------\nTOTAL: R"+order.total.toFixed(2)+"\nPayment: "+order.pay+"\n";
+  if(order.pay==="Cash")lines+="Cash: R"+t.cash.toFixed(2)+"\nChange: R"+t.change.toFixed(2)+"\n";
+  lines+="------------------------------\nThank you! Come again\n";lastReceipt=lines;document.getElementById("receiptText").innerText=lines;
 }
 function printReceipt(){if(!lastReceipt)return alert("No receipt yet - complete a sale first.");openModal('receiptModal');}
 function openModal(id){document.getElementById(id).classList.add("open");}
 function closeModal(id){document.getElementById(id).classList.remove("open");}
-function renderKitchen(){let el=document.getElementById("kitchenList");if(!kitchenOrders.length)el.innerHTML="<p style='color:#888'>No kitchen orders yet.</p>";else el.innerHTML=kitchenOrders.map((o,i)=>`<div class="kitchenItem"><b>ORDER #${String(o.no).padStart(3,'0')} - ${o.type}</b> <span class="badge">${o.status}</span><br><small>${o.note||''} • ${o.time}</small><br><br>${o.items.map(it=>`${it.qty} x ${it.name}`).join("<br>")}<br><br><b>Total R${o.total.toFixed(2)}</b><br><button class="btn-green thick" style="width:100%;margin-top:8px" onclick="doneKitchen(${i})">✔ DONE / SERVED</button></div>`).join("");document.getElementById("kitchenCount").innerText=kitchenOrders.length?`(${kitchenOrders.length})`:"";}
+function renderKitchen(){var el=document.getElementById("kitchenList");if(!kitchenOrders.length)el.innerHTML="<p style='color:#888'>No kitchen orders yet.</p>";else{var h="";kitchenOrders.forEach(function(o,i){h+='<div class="kitchenItem"><b>ORDER #'+String(o.no).padStart(3,'0')+' - '+o.type+'</b> <span class="badge">'+o.status+'</span><br><small>'+(o.note||'')+' - '+o.time+'</small><br><br>'+o.items.map(function(it){return it.qty+" x "+it.name;}).join("<br>")+'<br><br><b>Total R'+o.total.toFixed(2)+'</b><br><button class="btn-green thick" style="width:100%;margin-top:8px" onclick="doneKitchen('+i+')">✔ DONE / SERVED</button></div>';});el.innerHTML=h;}document.getElementById("kitchenCount").innerText=kitchenOrders.length?"("+kitchenOrders.length+")":"";}
 function doneKitchen(i){kitchenOrders.splice(i,1);renderKitchen();}
-function renderSales(){let total=sales.reduce((s,o)=>s+o.total,0);let cash=sales.filter(o=>o.pay==="Cash").reduce((s,o)=>s+o.total,0);let card=sales.filter(o=>o.pay==="Card").reduce((s,o)=>s+o.total,0);let eft=sales.filter(o=>o.pay==="EFT").reduce((s,o)=>s+o.total,0);document.getElementById("salesTotal").innerText="R"+total.toFixed(2);document.getElementById("salesCount").innerText=sales.length;document.getElementById("salesSplit").innerText=`R${cash.toFixed(0)} / R${(card+eft).toFixed(0)}`;document.getElementById("salesList").innerHTML=sales.length?sales.map(o=>`<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee"><span>#${String(o.no).padStart(3,'0')} - ${o.type} (${o.pay})<br><small>${o.items.map(it=>it.qty+"x "+it.name).join(", ")}</small></span><b>R${o.total.toFixed(2)}</b></div>`).join(""):"<p style='color:#888'>No sales yet today.</p>";}
-/* CASH-UP */
+function renderSales(){var total=0,cash=0,card=0,eft=0;sales.forEach(function(o){total+=o.total;if(o.pay==="Cash")cash+=o.total;if(o.pay==="Card")card+=o.total;if(o.pay==="EFT")eft+=o.total;});document.getElementById("salesTotal").innerText="R"+total.toFixed(2);document.getElementById("salesCount").innerText=sales.length;document.getElementById("salesSplit").innerText="R"+cash.toFixed(0)+" / R"+(card+eft).toFixed(0);var h="";sales.forEach(function(o){h+='<div style="display:flex;justify-content:space-between;padding:10px 0;border-bottom:1px solid #eee"><span>#'+String(o.no).padStart(3,'0')+' - '+o.type+' ('+o.pay+')<br><small>'+o.items.map(function(it){return it.qty+"x "+it.name;}).join(", ")+'</small></span><b>R'+o.total.toFixed(2)+'</b></div>';});document.getElementById("salesList").innerHTML=sales.length?h:"<p style='color:#888'>No sales yet today.</p>";}
 function openCashup(){
-  let cash=sales.filter(o=>o.pay==="Cash").reduce((s,o)=>s+o.total,0);
-  let card=sales.filter(o=>o.pay==="Card").reduce((s,o)=>s+o.total,0);
-  let eft=sales.filter(o=>o.pay==="EFT").reduce((s,o)=>s+o.total,0);
+  var cash=0,card=0,eft=0;sales.forEach(function(o){if(o.pay==="Cash")cash+=o.total;if(o.pay==="Card")card+=o.total;if(o.pay==="EFT")eft+=o.total;});
   document.getElementById("expectedCash").innerText="R"+cash.toFixed(2);
   document.getElementById("expectedCard").innerText="R"+card.toFixed(2);
   document.getElementById("expectedEFT").innerText="R"+eft.toFixed(2);
-  document.getElementById("cashCountRows").innerHTML=DENOMS.map(d=>`<div class="cashRow"><span>R${d} notes/coins</span><span>Qty: <input type="number" class="denomQty" data-val="${d}" value="0" oninput="calcCashup()"></span><span id="denomTotal-${d}">R0.00</span></div>`).join("") + `<div class="cashRow"><span>Coins / Other (R)</span><span><input type="number" id="otherCash" value="0" oninput="calcCashup()"></span><span></span></div>`;
+  var rows="";DENOMS.forEach(function(d){rows+='<div class="cashRow"><span>R'+d+' notes/coins</span><span>Qty: <input type="number" class="denomQty" data-val="'+d+'" value="0" oninput="calcCashup()"></span><span id="denomTotal-'+d+'">R0.00</span></div>';});
+  rows+='<div class="cashRow"><span>Coins / Other (R)</span><span><input type="number" id="otherCash" value="0" oninput="calcCashup()"></span><span></span></div>';
+  document.getElementById("cashCountRows").innerHTML=rows;
   calcCashup();openModal('cashupModal');
 }
 function calcCashup(){
-  let counted=0;document.querySelectorAll(".denomQty").forEach(inp=>{let v=parseFloat(inp.dataset.val);let q=parseFloat(inp.value||0);let tot=v*q;counted+=tot;document.getElementById("denomTotal-"+v).innerText="R"+tot.toFixed(2);});
+  var counted=0;document.querySelectorAll(".denomQty").forEach(function(inp){var v=parseFloat(inp.getAttribute("data-val"));var q=parseFloat(inp.value||0);var tot=v*q;counted+=tot;document.getElementById("denomTotal-"+v).innerText="R"+tot.toFixed(2);});
   counted+=parseFloat(document.getElementById("otherCash").value||0);
-  let cash=sales.filter(o=>o.pay==="Cash").reduce((s,o)=>s+o.total,0);
-  let floatAmt=parseFloat(document.getElementById("floatAmt").value||0);
-  let expected=cash+floatAmt;let variance=counted-expected;
+  var cash=0;sales.forEach(function(o){if(o.pay==="Cash")cash+=o.total;});
+  var floatAmt=parseFloat(document.getElementById("floatAmt").value||0);
+  var expected=cash+floatAmt;var variance=counted-expected;
   document.getElementById("countedTotal").innerText="R"+counted.toFixed(2);
   document.getElementById("varianceAmt").innerText=(variance>=0?"+R":"-R")+Math.abs(variance).toFixed(2);
   document.getElementById("varianceAmt").style.color=variance===0?"#1f9d55":variance<0?"#d32f2f":"#111";
   document.getElementById("varianceMsg").innerText=variance===0?"✅ PERFECT - Cash Balances":variance<0?"⚠️ SHORT - Cash is LESS than expected":"ℹ️ OVER - Cash is MORE than expected";
 }
 function completeCashup(){
-  let cashier=document.getElementById("cashierName").value||currentRole;
-  let counted=document.getElementById("countedTotal").innerText;
-  let variance=document.getElementById("varianceAmt").innerText;
-  let notes=document.getElementById("cashupNotes").value||"";
-  lastCashup=`*NOMA'S KITCHEN - CASH-UP*\nDate: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}\nCashier: ${cashier}\nExpected Cash: ${document.getElementById("expectedCash").innerText}\nCounted: ${counted}\nVariance: ${variance}\nNotes: ${notes}`;
+  var cashier=document.getElementById("cashierName").value||currentRole;
+  var counted=document.getElementById("countedTotal").innerText;
+  var variance=document.getElementById("varianceAmt").innerText;
+  var notes=document.getElementById("cashupNotes").value||"";
+  lastCashup="NOMA'S KITCHEN - CASH-UP\nDate: "+new Date().toLocaleDateString()+" "+new Date().toLocaleTimeString()+"\nCashier: "+cashier+"\nExpected Cash: "+document.getElementById("expectedCash").innerText+"\nCounted: "+counted+"\nVariance: "+variance+"\nNotes: "+notes;
   alert("Cash-Up Saved!\n"+lastCashup);closeModal('cashupModal');openDayEnd();
 }
 function shareCashup(){if(!lastCashup)lastCashup="Cash-Up for Noma's Kitchen - "+document.getElementById("countedTotal").innerText;window.open("https://wa.me/?text="+encodeURIComponent(lastCashup),"_blank");}
-/* DAY-END */
 function openDayEnd(){
-  let total=sales.reduce((s,o)=>s+o.total,0);
-  let cash=sales.filter(o=>o.pay==="Cash").reduce((s,o)=>s+o.total,0);
-  let card=sales.filter(o=>o.pay==="Card").reduce((s,o)=>s+o.total,0);
-  let eft=sales.filter(o=>o.pay==="EFT").reduce((s,o)=>s+o.total,0);
-  let byItem={};sales.forEach(o=>o.items.forEach(it=>{byItem[it.name]=(byItem[it.name]||0)+it.qty;}));
-  let itemLines=Object.keys(byItem).map(k=>`${byItem[k]} x ${k}`).join("\n")||"No items sold";
-  let txt=`NOMA'S KITCHEN EXPRESS\nDAY-END REPORT (Z-REPORT)\nDate: ${new Date().toLocaleDateString()} ${new Date().toLocaleTimeString()}\nCashier: ${currentRole}\n------------------------------\nTOTAL ORDERS: ${sales.length}\nTOTAL SALES: R${total.toFixed(2)}\n------------------------------\nCASH: R${cash.toFixed(2)}\nCARD: R${card.toFixed(2)}\nEFT: R${eft.toFixed(2)}\n------------------------------\nITEMS SOLD:\n${itemLines}\n------------------------------\nCASH-UP: ${document.getElementById("countedTotal")?document.getElementById("countedTotal").innerText:"Not done"}\nVARIANCE: ${document.getElementById("varianceAmt")?document.getElementById("varianceAmt").innerText:"-"}\n------------------------------\nEnd of Day - Till Closed`;
-  document.getElementById("dayEndText").innerText=txt;window._dayEndTxt=txt;openModal('dayEndModal');
+  var total=0,cash=0,card=0,eft=0;sales.forEach(function(o){total+=o.total;if(o.pay==="Cash")cash+=o.total;if(o.pay==="Card")card+=o.total;if(o.pay==="EFT")eft+=o.total;});
+  var byItem={};sales.forEach(function(o){o.items.forEach(function(it){byItem[it.name]=(byItem[it.name]||0)+it.qty;});});
+  var itemLines=Object.keys(byItem).map(function(k){return byItem[k]+" x "+k;}).join("\n")||"No items sold";
+  var txt="NOMA'S KITCHEN EXPRESS\nDAY-END REPORT (Z-Report)\nDate: "+new Date().toLocaleDateString()+" "+new Date().toLocaleTimeString()+"\nCashier: "+currentRole+"\n------------------------------\nTOTAL ORDERS: "+sales.length+"\nTOTAL SALES: R"+total.toFixed(2)+"\n------------------------------\nCASH: R"+cash.toFixed(2)+"\nCARD: R"+card.toFixed(2)+"\nEFT: R"+eft.toFixed(2)+"\n------------------------------\nITEMS SOLD:\n"+itemLines+"\n------------------------------\nCASH-UP: "+(document.getElementById("countedTotal")?document.getElementById("countedTotal").innerText:"Not done")+"\nVARIANCE: "+(document.getElementById("varianceAmt")?document.getElementById("varianceAmt").innerText:"-")+"\n------------------------------\nEnd of Day - Till Closed";
+  document.getElementById("dayEndText").innerText=txt;dayEndTxt=txt;openModal('dayEndModal');
 }
-function shareDayEnd(){window.open("https://wa.me/?text="+encodeURIComponent(window._dayEndTxt||"Day-End Report"),"_blank");}
-function closeDay(){let pin=prompt("Enter Manager PIN (9999) to CLOSE DAY");if(pin===MANAGER_PIN){alert("Day Closed. Sales cleared for tomorrow. Cash-Up saved.");sales=[];kitchenOrders=[];renderSales();renderKitchen();closeModal('dayEndModal');}else alert("Wrong PIN - Only Manager can close day.");}
+function shareDayEnd(){window.open("https://wa.me/?text="+encodeURIComponent(dayEndTxt||"Day-End Report"),"_blank");}
+function closeDay(){var pin=prompt("Enter Manager PIN (9999) to CLOSE DAY");if(pin===MANAGER_PIN){alert("Day Closed. Sales cleared for tomorrow. Cash-Up saved.");sales=[];kitchenOrders=[];renderSales();renderKitchen();closeModal('dayEndModal');}else alert("Wrong PIN - Only Manager can close day.");}
 renderCats();renderMenu();updateBill();
 </script>
 </body>
