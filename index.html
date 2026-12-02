@@ -10,18 +10,18 @@ body{background:#f2f2f2;color:#111}
 button{cursor:pointer;border:0;font-weight:900}
 .thick{padding:22px 12px;border-radius:18px;font-size:19px;box-shadow:0 6px 0 rgba(0,0,0,0.18);border:2px solid #111}
 .thick:active{transform:translateY(3px);box-shadow:0 2px 0 rgba(0,0,0,0.18)}
-#lock{position:fixed;inset:0;background:#fff;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
-#lock img{width:120px;height:120px;object-fit:cover;border-radius:50%;background:#eee;border:5px solid #111}
-#lock h1{font-size:26px;margin:12px 0 4px}
-#lock p{color:#666;font-size:13px;margin-bottom:18px}
-#pinDisplay{font-size:30px;letter-spacing:14px;background:#f1f1f1;padding:14px 20px;border-radius:14px;width:250px;text-align:center;margin-bottom:14px;border:3px solid #111}
+#lock{position:fixed;inset:0;background:#111;z-index:100;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:20px;text-align:center}
+#lock img{width:120px;height:120px;object-fit:cover;border-radius:50%;background:#fff;border:5px solid #fff;filter:brightness(0) invert(1)}
+#lock h1{font-size:26px;margin:12px 0 4px;color:#fff}
+#lock p{color:#ccc;font-size:13px;margin-bottom:18px}
+#pinDisplay{font-size:30px;letter-spacing:14px;background:#fff;padding:14px 20px;border-radius:14px;width:250px;text-align:center;margin-bottom:14px;border:3px solid #111}
 .keypad{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;width:260px}
-.keypad button{background:#111;color:#fff;padding:22px 0;border-radius:18px;font-size:24px;border:3px solid #111}
+.keypad button{background:#fff;color:#111;padding:22px 0;border-radius:18px;font-size:24px;border:3px solid #fff}
 .keypad button.grey{background:#e8e8e8;color:#111}
-.keypad button.green{background:#1f9d55;color:#fff;border-color:#111}
-#pinMsg{color:#d32f2f;font-size:13px;height:18px;margin-top:8px}
+.keypad button.green{background:#1f9d55;color:#fff;border-color:#fff}
+#pinMsg{color:#ff8080;font-size:13px;height:18px;margin-top:8px}
 header{background:#111;color:#fff;padding:12px;display:flex;align-items:center;gap:12px;position:sticky;top:0;z-index:10}
-header img{width:60px;height:60px;object-fit:cover;border-radius:50%;background:#fff;border:3px solid #fff}
+header img{width:60px;height:60px;object-fit:cover;border-radius:50%;background:#fff;border:3px solid #fff;filter:brightness(0) invert(1)}
 header h1{font-size:18px}header p{font-size:12px;color:#ccc}
 .topbar{display:flex;gap:10px;padding:12px;background:#fff;position:sticky;top:84px;z-index:9;overflow-x:auto}
 .topbar button{white-space:nowrap;padding:16px 18px;border-radius:999px;background:#e8e8e8;color:#111;font-size:15px;border:2px solid #111}
@@ -30,14 +30,18 @@ header h1{font-size:18px}header p{font-size:12px;color:#ccc}
 .topbar button.orange{background:#ff6b00;color:#fff}
 .main{display:flex;flex-direction:column;gap:12px;padding:12px;padding-bottom:160px}
 @media(min-width:800px){.main{flex-direction:row}.left{flex:2}.right{flex:1}}
-.cats{display:flex;gap:10px;overflow-x:auto;padding-bottom:4px}
-.cats button{border:3px solid #111;background:#fff;padding:14px 18px;border-radius:999px;white-space:nowrap;font-weight:900;font-size:15px}
-.cats button.active{background:#111;color:#fff}
+/* CATEGORY CARDS - PICTURE ONLY HERE, OUTSIDE */
+.catGrid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+.catCard{background:#fff;border:3px solid #111;border-radius:20px;overflow:hidden;text-align:left}
+.catCard img{width:100%;height:140px;object-fit:cover;display:block}
+.catCard div{padding:12px}
+.catCard b{font-size:18px}
+.catCard p{font-size:13px;color:#666;font-weight:400}
+.catCard span{display:inline-block;margin-top:8px;background:#111;color:#fff;padding:8px 14px;border-radius:999px;font-size:13px}
+/* INSIDE MENU - NO PICTURES, TEXT ONLY */
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin-top:12px}
 @media(min-width:600px){.grid{grid-template-columns:1fr 1fr 1fr}}
-/* CARD ITSELF HAS PICTURE - YOUR UPLOADED PICTURE ON TOP */
 .card{background:#fff;border-radius:20px;overflow:hidden;box-shadow:0 4px 14px rgba(0,0,0,0.1);border:2px solid #111}
-.card-photo{width:100%;height:150px;object-fit:cover;display:block;background:#ddd}
 .card-body{padding:14px}
 .card-body h3{font-size:18px}
 .card-body p{font-size:13px;color:#666;margin:5px 0}
@@ -105,7 +109,12 @@ label{font-size:12px;font-weight:900;color:#555}
 </div>
 
 <div id="tab-pos" class="main">
-  <div class="left"><div class="cats" id="cats"></div><div class="grid" id="grid"></div></div>
+  <div class="left">
+    <h2 id="catTitle" style="margin-bottom:10px">Choose Category</h2>
+    <button id="backBtn" onclick="showCategories()" style="display:none;background:#fff;border:3px solid #111;padding:12px 18px;border-radius:999px;margin-bottom:12px">← BACK TO CATEGORIES</button>
+    <div id="catGrid" class="catGrid"></div>
+    <div id="grid" class="grid"></div>
+  </div>
   <div class="right">
     <div class="bill">
       <h2>Current Bill <span id="orderNo">ORDER #001</span></h2>
@@ -134,7 +143,6 @@ label{font-size:12px;font-weight:900;color:#555}
         <button class="btn-grey thick" onclick="clearCart()">🗑 CLEAR</button>
         <button class="btn-white thick" onclick="printReceipt()">🧾 RECEIPT</button>
       </div>
-      <p style="font-size:11px;color:#888;text-align:center;margin-top:8px">Staff POS Only - Customer App Comes Later</p>
     </div>
   </div>
 </div>
@@ -184,22 +192,30 @@ label{font-size:12px;font-weight:900;color:#555}
 
 <script>
 var STAFF_PIN="1234", MANAGER_PIN="9999", pinInput="", currentRole="Staff", payMethod="Cash";
+// CATEGORY PICTURES - STRICTLY: wings.jpg = wings only, kotas.jpg = kota/quarter only, etc.
+var CATS=[
+ {name:"Kota's",desc:"Quarter bread - chips, Russian",img:"kotas.jpg"},
+ {name:"Pap & Meals",desc:"Pap, stew, chicken, wors",img:"pap.jpg"},
+ {name:"Wraps",desc:"Chicken, beef, veg wraps",img:"wrap.jpg"},
+ {name:"Chips & Extras",desc:"Chips, cheese",img:"chips.jpg"},
+ {name:"Wings & Ribs",desc:"Spicy wings, ribs",img:"wings.jpg"}
+];
 var MENU=[
- {cat:"Kota's",name:"Kota - Regular",desc:"Chips, vienna, cheese, atchar",price:35,img:"kotas.jpg"},
- {cat:"Kota's",name:"Kota - Large",desc:"Double chips, 2 vienna, cheese",price:55,img:"kotas.jpg"},
- {cat:"Kota's",name:"Kota - Special",desc:"Chips, russian, egg, cheese",price:70,img:"kotas.jpg"},
- {cat:"Pap & Meals",name:"Pap + Beef Stew",desc:"Soft pap, beef stew, gravy",price:65,img:"pap.jpg"},
- {cat:"Pap & Meals",name:"Pap + Chicken",desc:"Pap, chicken pieces, gravy",price:60,img:"pap.jpg"},
- {cat:"Pap & Meals",name:"Pap + Wors",desc:"Pap, wors, chakalaka",price:55,img:"pap.jpg"},
- {cat:"Wraps",name:"Chicken Wrap",desc:"Grilled chicken, chips, sauce",price:45,img:"wrap.jpg"},
- {cat:"Wraps",name:"Beef Wrap",desc:"Beef strips, cheese, sauce",price:50,img:"wrap.jpg"},
- {cat:"Wraps",name:"Veg Wrap",desc:"Chips, cheese, salad, sauce",price:35,img:"wrap.jpg"},
- {cat:"Chips & Extras",name:"Small Chips",desc:"Crispy chips, salt & vinegar",price:25,img:"chips.jpg"},
- {cat:"Chips & Extras",name:"Large Chips",desc:"Large crispy chips",price:40,img:"chips.jpg"},
- {cat:"Chips & Extras",name:"Chips + Cheese",desc:"Chips with melted cheese",price:35,img:"chips.jpg"},
- {cat:"Wings & Ribs",name:"6 Wings + Chips",desc:"Spicy wings, chips",price:70,img:"wings.jpg"},
- {cat:"Wings & Ribs",name:"12 Wings",desc:"Spicy / BBQ wings",price:95,img:"wings.jpg"},
- {cat:"Wings & Ribs",name:"Ribs + Chips",desc:"BBQ ribs, chips",price:110,img:"wings.jpg"}
+ {cat:"Kota's",name:"Kota - Regular",desc:"Quarter bread, chips, vienna, cheese, atchar",price:35},
+ {cat:"Kota's",name:"Kota - Large",desc:"Quarter bread, double chips, 2 vienna, cheese",price:55},
+ {cat:"Kota's",name:"Kota - Special",desc:"Quarter bread, chips, Russian, egg, cheese",price:70},
+ {cat:"Pap & Meals",name:"Pap + Beef Stew",desc:"Soft pap, beef stew, gravy",price:65},
+ {cat:"Pap & Meals",name:"Pap + Chicken",desc:"Pap, chicken pieces, gravy",price:60},
+ {cat:"Pap & Meals",name:"Pap + Wors",desc:"Pap, wors, chakalaka",price:55},
+ {cat:"Wraps",name:"Chicken Wrap",desc:"Grilled chicken, chips, sauce",price:45},
+ {cat:"Wraps",name:"Beef Wrap",desc:"Beef strips, cheese, sauce",price:50},
+ {cat:"Wraps",name:"Veg Wrap",desc:"Chips, cheese, salad, sauce",price:35},
+ {cat:"Chips & Extras",name:"Small Chips",desc:"Crispy chips, salt & vinegar",price:25},
+ {cat:"Chips & Extras",name:"Large Chips",desc:"Large crispy chips",price:40},
+ {cat:"Chips & Extras",name:"Chips + Cheese",desc:"Chips with melted cheese",price:35},
+ {cat:"Wings & Ribs",name:"6 Wings + Chips",desc:"Spicy wings, chips",price:70},
+ {cat:"Wings & Ribs",name:"12 Wings",desc:"Spicy / BBQ wings",price:95},
+ {cat:"Wings & Ribs",name:"Ribs + Chips",desc:"BBQ ribs, chips",price:110}
 ];
 var currentCat="All", cart=[], orderCounter=1, kitchenOrders=[], sales=[], lastReceipt="", lastCashup="", dayEndTxt="";
 var DENOMS=[200,100,50,20,10,5,2,1];
@@ -208,15 +224,31 @@ function clearPin(){pinInput="";document.getElementById("pinDisplay").innerText=
 function checkPin(){if(pinInput===STAFF_PIN){currentRole="Staff";unlock();}else if(pinInput===MANAGER_PIN){currentRole="Manager";unlock();}else{document.getElementById("pinMsg").innerText="Wrong PIN. Try again.";clearPin();}}
 function unlock(){document.getElementById("lock").style.display="none";document.getElementById("staffLabel").innerText="Cashier: "+currentRole+" - Till Open";clearPin();}
 function lockPOS(){document.getElementById("lock").style.display="flex";}
-function renderCats(){var cats=["All"];MENU.forEach(function(m){if(cats.indexOf(m.cat)===-1)cats.push(m.cat);});document.getElementById("cats").innerHTML=cats.map(function(c){return '<button class="'+(c===currentCat?'active':'')+'" onclick="setCat(\''+c+'\')">'+c+'</button>';}).join("");}
-function setCat(c){currentCat=c;renderCats();renderMenu();}
+// SHOW CATEGORY CARDS WITH PICTURES - OUTSIDE
+function showCategories(){
+  document.getElementById("catTitle").innerText="Choose Category";
+  document.getElementById("backBtn").style.display="none";
+  document.getElementById("grid").innerHTML="";
+  var h="";
+  CATS.forEach(function(c){
+    h+='<button class="catCard" onclick="openCategory(\''+c.name+'\')"><img src="'+c.img+'"><div><b>'+c.name+'</b><p>'+c.desc+'</p><span>ENTER →</span></div></button>';
+  });
+  document.getElementById("catGrid").innerHTML=h;
+}
+// OPEN CATEGORY - INSIDE, MENU ONLY, NO PICTURES
+function openCategory(cat){
+  currentCat=cat;
+  document.getElementById("catTitle").innerText=cat+" - Menu Only";
+  document.getElementById("backBtn").style.display="block";
+  document.getElementById("catGrid").innerHTML="";
+  renderMenu();
+}
 function renderMenu(){
   var list=MENU.filter(function(m){return currentCat==="All"||m.cat===currentCat;});
   var html="";
   list.forEach(function(m){
     var idx=MENU.indexOf(m);
-    // YOUR UPLOADED PICTURE IS THE CARD ITSELF - ON TOP
-    html+='<div class="card"><img class="card-photo" src="'+m.img+'"><div class="card-body"><h3>'+m.name+'</h3><p>'+m.desc+'</p><div class="price">R'+m.price+'.00</div><button class="add" onclick="addToCart('+idx+')">+ ADD</button></div></div>';
+    html+='<div class="card"><div class="card-body"><h3>'+m.name+'</h3><p>'+m.desc+'</p><div class="price">R'+m.price+'.00</div><button class="add" onclick="addToCart('+idx+')">+ ADD</button></div></div>';
   });
   document.getElementById("grid").innerHTML=html;
 }
@@ -294,7 +326,7 @@ function openDayEnd(){
 }
 function shareDayEnd(){window.open("https://wa.me/?text="+encodeURIComponent(dayEndTxt||"Day-End Report"),"_blank");}
 function closeDay(){var pin=prompt("Enter Manager PIN (9999) to CLOSE DAY");if(pin===MANAGER_PIN){alert("Day Closed. Sales cleared for tomorrow. Cash-Up saved.");sales=[];kitchenOrders=[];renderSales();renderKitchen();closeModal('dayEndModal');}else alert("Wrong PIN - Only Manager can close day.");}
-renderCats();renderMenu();updateBill();
+showCategories();updateBill();
 </script>
 </body>
 </html>
